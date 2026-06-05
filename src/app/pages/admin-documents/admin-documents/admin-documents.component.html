@@ -1,0 +1,54 @@
+<ion-content class="ion-padding" style="margin-top:20px;">
+  <div class="header" style="position:relative; top:20px;">
+    <div class="align-horizontal" style="display: flex; align-items: space-between; justify-content: space-between;">
+      <div style="display: flex; align-items: space-between; justify-content: space-between;">
+        <div style="display: flex; gap:20px;">
+          <img src="../../../../assets/new_back_button.svg" style="width:40px; height:40px;" 
+          (click)="navigate('/admin-home')">
+          <p style="color:#000; font-size: 20px; font-weight: bold; position: relative; bottom: 10px;"> 
+            Documents
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="center-container">
+    <div class="img-container" style="display:flex; justify-content: center; align-items: center; margin-top: 30px;">
+     <div style="text-align:center; align-items: center;justify-content: center;">
+      <img src="../../../../assets/omolemo-image.jpg">
+      <p style="color:#000; font-weight: bold; font-size:20px;">Marium Ramodike</p>
+      <p style="color:grey; font-size: 12px;"> 
+        <img src="../../../../assets/too_small_green_cake.svg">
+         18 August 1780
+      </p>
+      <p style="color:grey; font-size: 12px;"> 
+        <img src="../../../../assets/too_small_location_icon.svg">
+        Pretoria, Gauteng
+      </p>
+      <p style="color:grey; font-size: 12px;" (click)="navigate('/admin-add-private-document')"> 
+        <img src="../../../../assets/new_green_lock_icon.svg" style="width:10px; height:10px">
+        Private Records
+      </p>
+     </div>
+    </div>
+  </div>
+
+  <div class="grid-container">
+    <ion-grid>
+      <ion-row>
+        <ion-col>
+          <div class="add-doc" (click)="navigate('/admin-add-doc')">
+            <p style="color:  #008C64; font-size: 45px; font-weight:bold;">+</p>
+          </div>
+        </ion-col>
+        <ion-col style="text-align: end;">
+          <div class="add-doc" (click)="navigate('/admin-view-doc')">
+            <img src="../../../../assets/document-img.png">
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+</ion-content>

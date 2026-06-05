@@ -1,0 +1,160 @@
+.custom-btn{
+    --background: #008C64;
+    --border-radius: 30px;
+    --box-shadow: none;
+    width: 152px;
+    height: 57px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 18px;
+}
+.custom-btn-2 {
+    --background: #fff;
+    --border-radius: 30px;
+    color: #008C64;
+    width: 152px;
+    height: 56px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 18px;
+    border: 2px solid #008C64;
+    --box-shadow: none !important;
+    
+    /* Ensures the border-radius is applied properly */
+    border-radius: 30px !important;
+    overflow: hidden !important; 
+    clip-path: inset(0px) !important; /* Fixes any clipping issues */
+}
+
+.header {
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.5),
+      rgba(255, 255, 255, 0.5)
+    ),
+    url('/assets/banner-image.png'); 
+  background-size: 120%;
+  background-position: center; 
+  background-repeat: no-repeat;
+  height: 250px; 
+  width: 100%; 
+  display: flex; 
+  align-items: center;
+  justify-content: space-between;
+  color: #fff; 
+}
+
+
+.main-container{
+    border: 1px solid rgb(238, 238, 238);
+    width: 100%;
+    padding:5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+    background-color: white;
+    border-radius: 20px;
+}
+
+.invite-card{
+    border: 1px solid rgb(238, 238, 238);
+    width: 90%;
+    padding:5px;
+    height: auto;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+    background-color: white;
+    border-radius: 20px;
+    position: relative;
+    bottom:50px;
+}
+
+.other-custom-btn{
+    --background: #fff;
+    color: #008C64;
+    --box-shadow: none;
+    width:82px;
+    height: 32px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 10px;
+   
+    --border-radius:8px;
+}
+
+
+.postpone-btn, .cancel-btn {
+  --background: #fff;
+  --border-radius: 8px;
+  color: #008C64;
+  width:82px;
+  height: 32px;
+  text-transform: none;
+  font-weight: bold;
+  font-size: 10px;
+  border: 2px solid #008C64;
+  --box-shadow: none !important;
+  
+ 
+  border-radius: 8px !important;
+  overflow: hidden !important; 
+  clip-path: inset(0px) !important; 
+}
+
+
+.custom-btn-2 {
+    --background: #fff;
+    --border-radius: 30px;
+    color: #008C64;
+    width: 152px;
+    height: 56px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 18px;
+    border: 2px solid #008C64;
+    --box-shadow: none !important;
+    
+    /* Ensures the border-radius is applied properly */
+    border-radius: 30px !important;
+    overflow: hidden !important; 
+    clip-path: inset(0px) !important; /* Fixes any clipping issues */
+}
+
+
+.letter {
+    padding-left: 25px;
+  }
+  
+  .name {
+    color:#8B8688;
+    font-weight: bold;
+    font-size: 17px;
+  }
+  
+  .section-title {
+    color:#8B8688;
+    font-weight: bold;
+    font-size: 16px;
+  }
+  
+  .letter {
+    max-width: 600px;  
+    margin: 0 auto;  
+    padding: 20px;  
+}
+
+.bio-text {
+    color: #8B8688;         
+    font-size: 15px;        
+    text-align: justify;    
+    hyphens: auto;         
+    max-width: 600px;  
+    line-height: 1.6;       
+    word-spacing: -1px;     
+    overflow-wrap: break-word;
+    margin: 0 auto;  
+}
+
+  
+  hr {
+    border: 1px solid #8B8688;
+    font-weight: bold;
+    margin: 15px 0;
+  }
+  

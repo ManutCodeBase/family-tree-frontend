@@ -1,0 +1,38 @@
+<ion-content class="ion-padding">
+  <div class="header" style="position:relative; top:20px;">
+    <div class="align-horizontal" style="display: flex; align-items: space-between; justify-content: space-between;">
+      <div style="display: flex; align-items: space-between; justify-content: space-between;">
+        <div style="display: flex; gap:20px;">
+          <img src="../../../../assets/new_back_button.svg" style="width:40px; height:40px;" (click)="navigate('/family-member-documents')">
+          <p style="color:#000; font-size: 20px; font-weight: bold; position: relative; bottom: 10px;"> 
+            Documents
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="document-container" style="margin-top:15px;">
+    <div class="img-container">
+      <img src="../../../../assets/document-preview.png">      
+    </div>
+  </div>
+
+  <div class="action-btn-container" style="display:flex; gap:15px; margin-top:15px;" *ngIf="!showRequestBtntoShare">
+    <ion-grid>
+      <ion-row>
+        <ion-col style="text-align: start;">
+          <ion-button expand="block" class="custom-btn" (click)="deleteDoc()">Delete</ion-button>
+        </ion-col>
+        <ion-col style="text-align:end">
+          <ion-button expand="block" class="custom-btn-2" (click)="navigate('/fam-member-share-documents')">Share</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div class="action-btn-container" *ngIf="showRequestBtntoShare">
+    <ion-button expand="block" class="custom-btn" (click)="requestToShare()">Request Permission to Share</ion-button>
+  </div>
+
+</ion-content>

@@ -1,0 +1,99 @@
+<ion-content class="ion-padding">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/view-event')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Select Payment Method</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container" style="margin-top: 40px;">
+
+    <div class="payment-options">
+      <ion-radio-group [(ngModel)]="selectedPayment">
+        <ion-item style="display: flex; gap:15px;">
+          <img src="../../../../assets/new_card_icon.svg" style="position:relative; padding-right: 15px;">
+          <ion-radio value="space-between" justify="space-between"  value="add-card"> Add Card</ion-radio>
+        </ion-item>
+  
+        <ion-item style="display: flex; gap:15px;">
+          <img src="../../../../assets/new_cash_payment_icon.svg" style="position:relative; padding-right: 15px;">
+          <ion-radio value="space-between" justify="space-between" value="cash-payment"> Cash Payment</ion-radio>
+        </ion-item>
+    
+        <ion-item style="display: flex; gap:15px;">
+          <img src="../../../../assets/edt-payment.jpg" style="position:relative;right:11px; padding-right: 15px;">
+          <ion-radio value="space-between" justify="space-between" value="eft-payment"> EFT Payment</ion-radio>
+        </ion-item>
+
+        <ion-item style="display: flex; gap:15px;">
+          <p style="position:relative; padding-right: 15px; color: #008C64; font-size: 25px;"><ion-icon name="cash-outline"></ion-icon></p>
+          <ion-radio value="cash-send" justify="space-between" value="cash-send"> Cash Send</ion-radio>
+        </ion-item>
+
+      </ion-radio-group>
+    </div>
+
+    <!-- Conditionally display Cash Payment container -->
+    <div class="cash-payment-container" *ngIf="selectedPayment === 'cash-payment' || selectedPayment==='cash-send'" style="position:relative; top:15px;">
+      <div class="input-card">
+        <p style="color:grey; font-weight: bold; font-size: 15px; position:relative; bottom:5px;">Contribution Amount</p>
+        <ion-input placeholder="R200" style="position:relative; bottom:25px;"></ion-input>
+      </div>
+      
+      <div class="upload-pop" style="position:relative; top:25px; text-align: center; justify-content: center; align-items: center;"
+      (click)="triggerFileUpload()">
+      <div style="position: relative; top:14px;">
+        <img src="../../../../assets/upload-image.jpg" alt="Upload Proof of Payment" />
+        <p style="color:grey; font-weight: 100; font-size:14px;">
+          {{ uploadedFileName ? uploadedFileName : 'Upload proof of payment' }}
+        </p>
+      </div>
+    </div>
+    
+    <!-- Hidden file input -->
+    <input type="file" #fileInput style="display: none" (change)="handleFileUpload($event)"/>
+    
+    </div>
+
+   <!-- Conditionally display EFT Payment container -->
+   <div class="eft-payment-container" *ngIf="selectedPayment === 'eft-payment'" style="position:relative; top:45px;">
+    <ion-item>
+      <ion-input label="Account Number" labelPlacement="stacked" placeholder="123 456 7890"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Account Holder" labelPlacement="stacked" placeholder="Mavis Ngobeni"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Bank" labelPlacement="stacked" placeholder="Capitec"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Brunch Code" labelPlacement="stacked" placeholder="1122 3344"></ion-input>
+    </ion-item>
+
+    <div class="upload-pop" style="position:relative; top:25px; text-align: center; justify-content: center; align-items: center;"
+  (click)="triggerFileUpload()">
+  <div style="position: relative; top:14px;">
+    <img src="../../../../assets/upload-image.jpg" alt="Upload Proof of Payment" />
+    <p style="color:grey; font-weight: 100; font-size:14px;">
+      {{ uploadedFileName ? uploadedFileName : 'Upload proof of payment' }}
+    </p>
+  </div>
+</div>
+
+ <!-- Hidden file input -->
+ <input type="file" #fileInput style="display: none" (change)="handleFileUpload($event)"/>
+
+ </div>
+  
+</div>
+
+  <div class="action-btn-container" style="position: relative; top:90px; margin-bottom:120px;">
+    <ion-button expand="block" class="custom-btn" (click)="onContinue()">Continue</ion-button>
+  </div>
+
+</ion-content>

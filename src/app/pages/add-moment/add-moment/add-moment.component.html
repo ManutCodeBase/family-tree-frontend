@@ -1,0 +1,70 @@
+<ion-content class="ion-padding">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/add-memory')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Add Moment</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="image-container" style="display: flex; text-align: center; align-items: center; justify-content: center; position: relative; top:30px;">
+    <div class="img" (click)="presentActionSheet()">
+      <img src="../../../../assets/upload-image.svg">
+    </div>
+  </div>
+
+  <div class="input-textarea" style="position: relative; top:60px;">
+    <p style="color:#000; font-weight: bold; font-size: 18px;">Add Description</p>
+    <ion-textarea placeholder="Add information about this moment" rows="4"></ion-textarea>
+  </div>
+
+  <div class="toggle-container" style="position: relative; top:75px;">
+    <ion-toggle justify="space-between"  (ionChange)="toggleAddPeople($event)">Add People to this picture/video</ion-toggle>
+    <ion-toggle justify="space-between" style="position:relative; top:15px;">Add View Restrictions</ion-toggle>
+  </div>
+
+
+  <div class="image-video-container" style="position: relative; top:120px;" *ngIf="showAddPeople">
+
+    <div class="search-and-filter" style="display: flex; justify-content: space-evenly;">
+      <div class="search-container" style="display: flex; gap: 10px;">
+        <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+          <ion-icon name="search-outline"></ion-icon>
+        </p>
+        <ion-input 
+          placeholder="Search Members" 
+          [(ngModel)]="searchQuery">
+        </ion-input>
+      </div>
+    </div>
+
+    <div style="padding: 15px;">
+      <ion-checkbox 
+        labelPlacement="end"
+        [(ngModel)]="selectAll"
+        (ionChange)="toggleSelectAll($event)">
+        Select All
+      </ion-checkbox>
+    </div>
+    
+    <div class="members-list-container" style="position:relative; top:15px;">
+      <div *ngFor="let member of filteredMembers" class="member-card" 
+           style="display:flex; justify-content: space-between; margin-top: 15px;">
+        <div style="display:flex; gap: 10px;">
+          <img [src]="member.image" style="width:45px; height:45px;">
+          <p style="color:grey; font-weight: bold; font-size:17px;">{{ member.name }}</p>
+        </div>
+        <div>
+          <ion-checkbox [(ngModel)]="member.selected" (ionChange)="checkAllSelected()"></ion-checkbox>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="action-btn-container" style="position: relative; top:120px; display:flex; gap:15px; margin-bottom:170px; margin-top: 80px;justify-content: center;">
+    <ion-button expand="block" class="custom-btn" (click)="saveMoment()" style="width: 300px;height: 55px">Save</ion-button>
+  </div>
+
+</ion-content>

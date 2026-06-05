@@ -1,0 +1,66 @@
+.header {
+    padding-bottom: 10px;
+}
+
+.align-horizontal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+    
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+ 
+.back-button img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+     
+.page-title {
+    font-weight: bold;
+    font-size: 18px;
+    color: #000;
+    margin: 0;
+}
+    
+.page-title {
+    color: #000;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 0;
+    margin-top: 10px;
+}
+    
+.inputs-section {
+    margin-top: 30px; 
+}
+    
+.input-card {
+     border-radius: 25px;
+     border: 1px solid #ccc;
+     padding: 14px;
+     margin-bottom: 16px;
+     width: 100%;
+     background: #fff;
+     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+    
+.ion-select {
+    width: 100%;
+    --border-radius: 25px;
+}
+
+.other-option-container{
+    border-radius: 25px;
+     border: 1px solid #ccc;
+     padding: 14px;
+     margin-bottom: 16px;
+     width: 100%;
+     background: #fff;
+     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+    

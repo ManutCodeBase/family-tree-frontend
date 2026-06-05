@@ -1,0 +1,67 @@
+.custom-btn{
+    --background: #008C64;
+    --border-radius: 30px;
+    --box-shadow:none;
+    height:60px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.img{
+    border-radius: 25px;
+    border: 1px solid grey;
+    height: 170px;
+    width: 100%;
+    padding:15px;
+    padding:5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: rgb(224, 224, 224);
+}
+
+.input-textarea{
+    border-radius: 25px;
+    border: 1px solid grey;
+    height: 170px;
+    width: 100%;
+    padding:15px;
+
+}
+
+.search-container{
+    border: 1px solid rgb(238, 238, 238);
+    height:50px;
+    width: 100%;
+    padding:5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+    background-color: white;
+    border-radius: 20px;
+}
+
+.search-container ion-input {
+    --highlight-color-focused: #008C64 !important;
+    --border-color: #008C64 !important;
+    border-bottom: 2px solid #008C64 !important; 
+  }
+  
+
+.member-card{
+    border-radius: 25px;
+    border: 1px solid grey;
+    height: 65px;
+    width: 100%;
+    padding:8px;
+}
+
+.custom-btn-2{
+    --background: #fff;
+    --border-radius: 30px;
+    color:#008C64;
+    height:60px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 20px;
+}

@@ -1,0 +1,164 @@
+<div class="full-tree-container">
+  <div class="tree-container" style="position: relative; top:25px; display: flex; text-align: center; justify-content: center;" *ngIf="!searchActivated">
+    <div class="family-tree" style="position: relative; top:45px; display:flex;gap:10px;">
+      <div class="person">
+        <div>
+            <div *ngIf="iconsVisible" class="icon-container animated-icons">
+                <img src="../../assets/user-svg-icon.svg" style="width:25px; height:25px">
+                <img src="../../assets/connect-svg.svg" style="width:25px; height:25px">
+                <img src="../../assets/add-user---svg.svg" style="width:25px; height:25px">
+            </div>
+            <img src="../../assets/George-thwala.png" 
+                 class="family-member-profile-image" 
+                 (click)="toggleIcons()">
+        </div>
+    
+        <div class="info">
+            <p style="color:#000; font-weight: bold;">George Thwala</p>
+            <p style="font-size:10px;">
+                <img src="../../../../assets/too_small_green_cake.svg" class="icon" style="width:20px; height:20px;"> 
+                08 Feb 1996
+            </p>
+        </div>
+    </div>
+    
+      <div class="connector" style="display:flex; text-align: center; justify-content: center; align-items: center;">
+          <div class="plus">+</div>
+      </div>
+  
+      <div class="person">
+        <div>
+            <div *ngIf="iconsSecondVisible" class="icon-container animated-icons">
+                <img src="../../assets/user-svg-icon.svg" style="width:25px; height:25px">
+                <img src="../../assets/connect-svg.svg" style="width:25px; height:25px">
+                <img src="../../assets/add-user---svg.svg" style="width:25px; height:25px">
+            </div>
+            <img src="../../assets/maria-thwala -new.png" 
+                 class="family-member-profile-image">
+        </div>
+    
+        <div class="info">
+            <p style="color:#000; font-weight: bold;">Maria Thwala</p>
+            <p style="font-size:10px;">
+              <img src="../../../../assets/too_small_green_cake.svg" class="icon" style="width:20px; height:20px;"> 
+                08 Feb 1996
+            </p>
+        </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="children-container" style="margin-top:80px; margin-bottom:10px; overflow-x: auto; white-space: nowrap;" *ngIf="!searchActivated">
+    <ion-grid>
+      <ion-row>
+        <ion-col style="display: flex; gap:5px">
+          <div class="child-container">
+            <img src="../../assets/George-thwala.png" style="width:35px; height:35px;">
+          </div>
+          <div class="connector" style="display:flex; text-align: center; justify-content: center; align-items: center; height:15px; width:15px; margin-top:10px;">
+           <img src="../../../../assets/add_green_new_icon.svg">
+          </div>
+          <div class="child-container">
+            <img src="../../../../assets/family-member-04.png" style="width:35px; height:35px;">
+          </div>
+        </ion-col>
+        <ion-col style="display: flex; gap:5px">
+          <div class="child-container">
+            <img src="../../../../assets/family-member-03.png" style="width:35px; height:35px;">
+          </div>
+          <div class="connector" style="display:flex; text-align: center; justify-content: center; align-items: center; height:15px; width:15px; margin-top:10px;">
+            <img src="../../../../assets/add_green_new_icon.svg">
+           </div>
+          <div class="child-container">
+            <img src="../../../../assets/family-member-02.png" style="width:35px; height:35px;">
+          </div>
+        </ion-col>
+       <ion-col style="display: flex; gap:5px">
+          <div class="child-container">
+            <img src="../../../../assets/family-member-01.png" style="width:35px; height:35px;">
+          </div>
+        </ion-col>
+        <ion-col style="display: flex; gap:5px">
+          <div class="child-container">
+            <img src="../../../../assets/family-member-01.png" style="width:35px; height:35px;">
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div class="children-container" style="margin-top:30px; margin-bottom:10px; overflow-x: auto; white-space: nowrap;" *ngIf="!searchActivated">
+    <ion-grid>
+      <ion-row>
+        <ion-col style="display: flex; gap:5px">
+          <div class="child-container">
+            <img src="../../../../assets/family-member-10.png" style="width:35px; height:35px;">
+          </div>
+          <div class="connector" style="display:flex; text-align: center; justify-content: center; align-items: center; height:15px; width:15px; margin-top:10px;">
+           <img src="../../../../assets/add_green_new_icon.svg">
+          </div>
+          <div class="child-container">
+            <img src="../../../../assets/family-member-11.png" style="width:35px; height:30px;">
+          </div>
+        </ion-col>
+        <ion-col style="display: flex; gap:5px">
+          <div class="child-container">
+            <img src="../../../../assets/family-member-12.png" style="width:30px; height:30px;">
+          </div>
+          <div class="connector" style="display:flex; text-align: center; justify-content: center; align-items: center; height:15px; width:15px; margin-top:10px;">
+            <img src="../../../../assets/add_green_new_icon.svg">
+           </div>
+          <div class="child-container">
+            <img src="../../../../assets/family-member-13.png" style="width:30px; height:30px;">
+          </div>
+        </ion-col>
+       <ion-col style="display: flex; gap:5px">
+        <div class="child-container">
+          <img src="../../../../assets/family-member-14.png" style="width:30px; height:30px;">
+        </div>
+        <div class="connector" style="display:flex; text-align: center; justify-content: center; align-items: center; height:15px; width:15px; margin-top:10px;">
+          <img src="../../../../assets/add_green_new_icon.svg">
+         </div>
+        <div class="child-container">
+          <img src="../../../../assets/family-member-15.png" style="width:30px; height:30px;">
+        </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div class="children-container" style="margin-top:30px; margin-bottom:10px; overflow-x: auto; white-space: nowrap;" *ngIf="!searchActivated">
+    <ion-grid>
+      <ion-row>
+        <ion-col style="display: flex; gap:5px">
+          <div class="child-container">
+            <img src="../../../../assets/child-001.png" style="width:25px; height:25px;">
+          </div>
+          <div class="child-container">
+            <img src="../../../../assets/child-002.png" style="width:25px; height:25px;">
+          </div>
+          <div class="child-container">
+            <img src="../../../../assets/child-003.png" style="width:25px; height:25px;">
+          </div>
+        </ion-col>
+        <ion-col style="display: flex; gap:5px">
+          <div class="child-container">
+            <img src="../../../../assets/child-004.png" style="width:25px; height:25px;">
+          </div>
+          <div class="child-container">
+            <img src="../../../../assets/child-005.png" style="width:25px; height:25px;">
+          </div>
+          <div class="child-container">
+            <img src="../../../../assets/child-006.png" style="width:25px; height:25px;">
+          </div>
+        </ion-col>
+       <ion-col style="display: flex; gap:5px">
+        <div class="child-container">
+          <img src="../../../../assets/child-006.png" style="width:25px; height:25px;">
+        </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+</div> 

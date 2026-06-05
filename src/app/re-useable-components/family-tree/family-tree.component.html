@@ -1,0 +1,17 @@
+<div class="tree">
+  <ng-container *ngFor="let member of tree">
+    <div class="node">
+      <img [src]="member.image" alt="{{ member.name }}" class="profile-pic" />
+      <div class="name">{{ member.name }}<br> b. {{ member.birthDate }}</div>
+    </div>
+
+    <!-- Connector "+" for relationships -->
+    <div *ngIf="member.children && member.children.length > 0" class="connector">
+      <span class="plus">+</span>
+    </div>
+
+    <div *ngIf="member.children && member.expanded" class="children">
+      <app-family-tree [tree]="member.children"></app-family-tree>
+    </div>
+  </ng-container>
+</div>

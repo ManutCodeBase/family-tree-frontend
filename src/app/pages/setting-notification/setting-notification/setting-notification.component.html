@@ -1,0 +1,114 @@
+<ion-content class="ion-padding">
+  <div class="header">
+    <div class="align-horizontal">
+      <div class="back-button">
+        <img
+          (click)="navigate('/settings')"
+          src="../../../../assets/new_back_button.svg"
+          alt="Back"
+        />
+        <p class="page-title">Notifications</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="inputs-section">
+
+    <div class="input-card">
+      <ion-select
+        label="Family Activity Alerts"
+        label-placement="floating"
+        multiple="true"
+        [value]="selectedFamilyAlerts"
+        (ionChange)="onFamilyAlertsChange($event.detail.value)"
+      >
+        <ion-select-option value="When a new family member is added">
+          When a new family member is added
+        </ion-select-option>
+        <ion-select-option value="When someone updates their profile or relationship">
+          When someone updates their profile or relationship
+        </ion-select-option>
+        <ion-select-option value="When a story, photo, or memory is shared">
+          When a story, photo, or memory is shared
+        </ion-select-option>
+      </ion-select>
+    </div>
+
+    <div class="input-card">
+      <ion-select
+        label="Comment & tag notifications"
+        label-placement="floating"
+        multiple="true"
+        [value]="selectedCommentNotifications"
+        (ionChange)="onCommentNotificationsChange($event.detail.value)"
+      >
+        <ion-select-option value="When someone comments on your post or family entry">
+          When someone comments on your post or family entry
+        </ion-select-option>
+        <ion-select-option value="When you are mentioned or tagged in a photo or note">
+          When you are mentioned or tagged in a photo or note
+        </ion-select-option>
+      </ion-select>
+    </div>
+
+    <div class="input-card">
+      <ion-select
+        label="Reminders & milestone"
+        label-placement="floating"
+        multiple="true"
+        [value]="selectedReminders"
+        (ionChange)="onRemindersChange($event.detail.value)"
+      >
+        <ion-select-option value="Upcoming birthdays or anniversaries">
+          Upcoming birthdays or anniversaries
+        </ion-select-option>
+        <ion-select-option value="Important family events or planned reunions">
+          Important family events or planned reunions
+        </ion-select-option>
+        <ion-select-option value="Reminder to complete your profile or add more details to your tree">
+          Reminder to complete your profile or add more details to your tree
+        </ion-select-option>
+      </ion-select>
+    </div>
+
+    <div class="input-card">
+      <ion-select
+        label="Security & Account Alerts"
+        label-placement="floating"
+        multiple="true"
+        [value]="selectedSecurityAlerts"
+        (ionChange)="onSecurityAlertsChange($event.detail.value)"
+      >
+        <ion-select-option value="new login from an unrecognized device">
+          new login from an unrecognized device
+        </ion-select-option>
+        <ion-select-option value="Password changes or email updates">
+          Password changes or email updates
+        </ion-select-option>
+        <ion-select-option value="Suspicious activity on your account">
+          Suspicious activity on your account
+        </ion-select-option>
+      </ion-select>
+    </div>
+
+    <div class="input-card">
+      <ion-select
+        label="Administrative Alerts"
+        label-placement="floating"
+        multiple="true"
+        [value]="selectedAdminAlerts"
+        (ionChange)="onAdminAlertsChange($event.detail.value)">
+        <ion-select-option value="When someone requests admin access">
+          When someone requests admin access
+        </ion-select-option>
+        <ion-select-option value="Voting results for new admin nominations">
+          Voting results for new admin nominations
+        </ion-select-option>
+        <ion-select-option value="Approval requests for editing sensitive records">
+          Approval requests for editing sensitive records
+        </ion-select-option>
+      </ion-select>
+    </div>
+  </div>
+
+</ion-content>

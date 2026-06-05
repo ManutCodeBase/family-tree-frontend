@@ -1,0 +1,69 @@
+<ion-content>
+  <div class="header">
+  <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+    <div class="back-button" style="display: flex; gap:15px; position: relative; bottom:65px;left: 15px;">
+      <img (click)="navigate('/events')" src="../../../../assets/new_back_button.svg" style="position: relative; top:25px; width: 40px; height:40px">
+      <p style="color:#000; font-weight: bold; font-size:24px; position: relative; top:10px;">Memories</p>
+    </div>
+  </div>
+</div>
+
+
+  <div class="main-container" style="position: relative; bottom:15px; height: auto">
+
+    <div style="display: flex; justify-content: center; align-items: center;">
+      <div class="invite-card">
+        <img src="../../../../assets/family-image.svg">
+      </div>
+    </div>
+    <div style="display: flex; justify-content: center; align-items: center; position: relative; bottom:50px;">
+      <p style="color:#000; font-weight: bold; font-size: 22px;">Ramodik's Family Memories</p>
+    </div>
+
+    <div class="memories" style="position:relative; bottom:20px;">
+      <ion-grid>
+
+        <ion-row>
+          <ion-col>
+            <div class="imge-memory-container" (click)="navigate('/view-memory')">
+              <img src="../../../../assets/imageA.svg">
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="imge-memory-container"(click)="navigate('/view-memory')">
+              <img src="../../../../assets/imageB.svg">
+            </div>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>
+            <div class="imge-memory-container"(click)="navigate('/view-memory')">
+              <img src="../../../../assets/imageC.svg">
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="imge-memory-container"(click)="navigate('/view-memory')">
+              <img src="../../../../assets/imageD.svg">
+            </div>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>
+            <div class="imge-memory-container"(click)="navigate('/view-memory')">
+              <img src="../../../../assets/imageE.svg">
+            </div>
+          </ion-col>
+          <ion-col style="display:flex; justify-content: center; align-items:center; text-align: center;">
+            <div class="imge-memory-container" (click)="navigate('/add-memory')">
+              <img src="../../../../assets/new_add_memory_icon_big.svg">
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+    </div>
+  
+  </div>
+
+
+</ion-content>

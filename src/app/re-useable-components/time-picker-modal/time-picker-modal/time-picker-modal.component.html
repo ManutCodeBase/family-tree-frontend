@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Select Time</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Cancel</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div style="text-align: center; margin-top: 20px;">
+    <ion-datetime
+      [presentation]="'time'" 
+      (ionChange)="onTimeChange($event)"
+    ></ion-datetime>
+  </div>
+  <div style="text-align: center; margin-top: 20px;">
+    <ion-button expand="block" (click)="confirm()" class="custom-btn">Confirm</ion-button>
+  </div>
+  
+</ion-content>

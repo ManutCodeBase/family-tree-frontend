@@ -1,0 +1,49 @@
+<ion-content class="ion-padding" style="margin-top:20px;">
+  <div class="header" style="position:relative; top:20px;">
+    <div class="align-horizontal" style="display: flex; align-items: space-between; justify-content: space-between;">
+      <div style="display: flex; align-items: space-between; justify-content: space-between;">
+        <div style="display: flex; gap:20px;">
+          <img src="../../../../assets/backward-icon-svg.svg" style="width:40px; height:40px;" (click)="navigate('/admin-documents')">
+          <p style="color:#000; font-size: 20px; font-weight: bold; position: relative; bottom: 10px;"> 
+            Documents
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="documents-inputs-container" style="margin-top:20px;">
+    <div class="input-card" style="margin-top: 15px;">
+      <ion-select label="Select Family Member" label-placement="floating" style="position:relative;bottom:10px;">
+        <ion-select-option value="marium-madikwe">Marium Madikwe</ion-select-option>
+      </ion-select>
+    </div>
+
+    <div class="input-card" style="margin-top: 15px;">
+      <ion-select label="Type" label-placement="floating" style="position:relative;bottom:10px;">
+        <ion-select-option value="id">Identity Document</ion-select-option>
+        <ion-select-option value="marriage-certificate">Marriage Certificate</ion-select-option>
+        <ion-select-option value="divorce-decree">Divorce Decree</ion-select-option>
+        <ion-select-option value="bank-statement">Bank Statement</ion-select-option>
+        <ion-select-option value="payslip">Pay Slip/Salary Slip</ion-select-option>
+      </ion-select>
+    </div>
+
+    <div class="input-card" style="height:260px; margin-top:15px;">
+      <p style="color:grey; font-weight:100; font-size:14px;">Identity Document</p>
+      <p style="color:#000; font-size: 13px; position: relative; bottom:10px;">
+        Upload a valid SA ID book/card or a passport
+      </p>
+      <div class="inner-card" (click)="triggerFileInput()">
+        <img [src]="previewImage || '../../../../assets/upload-image.jpg'" alt="Upload Image" style="width:50px; height:50px;">
+      </div>
+      <input type="file" #fileInput (change)="handleFileInput($event)" accept=".jpg,.png,.jpeg,.pdf" hidden>
+    </div>
+    
+
+  </div>
+
+  <div class="action-btn-containmer" style="margin-top: 20px;">
+    <ion-button expand="block" class="custom-btn" (click)="uploadDoc()">Upload</ion-button>
+  </div>
+
+</ion-content>

@@ -1,0 +1,98 @@
+<ion-content class="ion-padding" style="margin-top:20px;">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/researcher-memories')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">View Memory</p>
+      </div>
+    </div>
+  </div>
+  <div class="main-container">
+   <div class="scroller" style="display:flex; justify-content: space-between; position:relative; top: 30px;">
+    <div>
+      <p style="color:#000; font-size: 10px; font-weight: bold;">
+        Ngobeni Family Picnic Memory
+      </p>
+    </div>
+    <div>
+      <div style="display:flex; gap:2px;">
+        <ion-button expand="block" class="custom-btn-2">Request to edit</ion-button>
+        <ion-button expand="block" class="custom-btn-3"><ion-icon name="play-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+   </div>
+
+  <div class="scrollable-hashtags" style="display: flex; gap: 15px; position: relative; top: 55px; overflow-x: auto; white-space: nowrap; padding: 10px;">
+  <div class="hashtag-1">
+    <p>#FamilyTime</p>
+  </div>
+  <div class="hashtag-1">
+    <p>#PicnicVibes</p>
+  </div>
+  <div class="hashtag-1">
+    <p>#MakingMemories</p>
+  </div>
+  <div class="hashtag-1">
+    <p>#SunshineDays</p>
+  </div>
+  <div class="hashtag-1">
+    <p>#NatureLovers</p>
+  </div>
+  <div class="hashtag-1">
+    <p>#AdventureTime</p>
+  </div>
+ </div>
+</div>
+
+<div class="memories-scrollable" style="position:relative; top:90px;">
+  <div (click)="navigate('/researcher-memory-status')">
+    <img src="../../../../assets/scroll-imge-01.jpg" alt="Memory 1" class="scrollable-image" style="width:300px; height:380px;">
+  </div>
+  <div>
+    <img src="../../../../assets/scroll-imge-01.jpg" alt="Memory 2" class="scrollable-image" style="width:300px; height:380px;">
+  </div>
+</div>
+
+<div #zoomableContent class="zoom-container">
+  <div class="notes" style="position:relative; top:90px">
+    <p style="color:#000; font-size: 18px;">Moments Notes</p>
+      <p style="color:grey;">
+        A heartwarming family picnic with AlfredN and LilyN seated on a blanket, sharing smiles 
+        and conversation, while their daughters, ZaneleN and LeratoN, giggle together over a 
+        plate of snacks. The sunny park backdrop and scattered picnic items capture a moment 
+        of pure joy and togetherness.
+    </p>
+  </div>          
+</div>
+
+<div class="action-btn-container" style="position: relative; top:90px; display: flex; gap:10px; margin-bottom:160px">
+
+  <ng-container *ngIf="contributor; else defaultButtons">
+
+    <ion-grid>
+      <ion-row>
+        <ion-col style="align-items: start;">
+          <ion-button *ngIf="contributor" expand="block" class="previous" >Edit</ion-button>
+        </ion-col>
+        <ion-col style="align-items:end">
+          <ion-button *ngIf="contributor" expand="block" class="nxt-btn" >Delete</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+   </ng-container>
+
+  <ng-template #defaultButtons>
+    <ion-grid>
+      <ion-row>
+        <ion-col style="align-items: start;">
+          <ion-button *ngIf="!contributor" expand="block" class="previous" (click)="navigate('/memories')">Previous</ion-button>
+        </ion-col>
+        <ion-col style="align-items:end">
+          <ion-button *ngIf="!contributor" expand="block" class="nxt-btn">Next</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-template>
+</div>
+</ion-content>

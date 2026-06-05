@@ -1,0 +1,16 @@
+<ion-content class="ion-padding">
+ 
+  <div class="center">
+    <div class="tick-image-container">
+      <img src="../../../../assets/question-mark-icon.png">
+    </div>
+    <h1 style="color:grey; font-size: 35px; font-weight: bold;">Log Out</h1>
+    <p style="color:#000; font-size: 22px; line-height:25px;">Are you sure you want to log out of all devices?</p>
+  </div>
+
+  <div class="action-btn-container" style="display:flex; gap:10px;">
+    <ion-button block="expand" class="confirm-button" (click)="dismiss()">Cancel</ion-button>
+    <ion-button block="expand" class="custom-btn-2" (click)="logOut()">Log Out</ion-button>
+  </div>
+
+</ion-content>

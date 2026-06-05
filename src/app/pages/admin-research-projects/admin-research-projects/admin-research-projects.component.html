@@ -1,0 +1,97 @@
+<ion-content class="ion-padding" style="margin-top:20px">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/admin-home')" src="../../../../assets/foto_Perfil.jpg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Research Projects</p>
+      </div>
+      <div style="position: relative; top:10px;" (click)="navigate('/admin-profile')">
+        <img src="../.././../../assets/avatar-image-small.jpg">
+      </div>
+    </div>
+  </div>
+  <div class="main-container">
+    <div class="search-and-filter" style="display: flex; justify-content: space-evenly; position:relative; top: 35px;">
+      <div class="search-container" style="display: flex; gap: 10px;">
+        <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+          <ion-icon name="search-outline"></ion-icon>
+        </p>
+        <ion-input placeholder="Search..." 
+        [(ngModel)]="searchQuery" 
+        (ionInput)="filterFamilies($event)">
+        </ion-input>
+      </div>      
+      <div class="filter-container">
+        <img src="../../assets/filter.png" (click)="navigate('/admin-filter')">
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="dashboard-grid" style="position: relative; top:65px;">
+    <ion-grid>
+      <ion-row>
+        <ion-col style="justify-content: start; text-align: start;">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;" 
+           (click)="navigate('/admin-add-new-project')">
+            <img src="../../../../assets/family-member-svg.svg">
+            <p style="color:#88d100; line-height: 1px;">15</p>
+            <p style="color:#88d100; font-size:10px; font-weight:bold; line-height: 1px;">Add Project</p>
+          </div>
+        </ion-col>
+        <ion-col style="justify-content: center; text-align: center;">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;" 
+          (click)="navigate('/admin-add-findings')">
+            <img src="../../../../assets/findings_svg_icon.svg">
+            <p style="color:#88d100; line-height: 1px;">52</p>
+            <p style="color:#88d100; font-size:10px; font-weight:bold; line-height: 1px;">Findings</p>
+          </div>
+        </ion-col>
+        <ion-col style="justify-content: end; text-align: end;">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;"
+          (click)="navigate('/admin-pending-members')">
+            <img src="../../../../assets/pending-members-svg.svg">
+            <p style="color:#88d100; line-height: 1px;">07</p>
+            <p style="color:#88d100; font-size:10px; font-weight:bold; line-height: 1px;">Pending Members</p>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+
+  <div class="family-member-list" style="position: relative; top:30px; margin-bottom:100px">
+    <div *ngFor="let family of filteredFamilies" class="family-card" 
+    style="display: flex; justify-content: space-between; position: relative; top:35px; margin-top:15px;">
+      <div style="display: flex; gap:15px;">
+        <div style="position: relative; top:3px;">
+          <img [src]="family.image">
+        </div>
+        <div style="position:relative; bottom:5px;">
+          <p style="color:#000; font-size: 13px; font-weight: bold; line-height: 1px;">{{ family.name }}</p>
+          <p style="color:grey; font-size:10px; line-height:1px;"> 
+            <img [src]="family.cakeIcon">
+            {{ family.members }} Family Members
+          </p>
+          <p style="color:grey; font-size:10px; line-height: 1px;">
+            <img [src]="family.locationIcon">
+            {{ family.location }}
+          </p>
+        </div>
+      </div>
+
+      <div class="action-btn-container" style="margin-top:10px;">
+        <ion-button class="custom-btn-2" style="width:90px; height:40px;" (click)="navigate(family.route)">View</ion-button>
+      </div>
+
+    </div>
+
+  </div>
+  <div class="action-btn-container" style="margin-top:140px;" style="margin-bottom:90px;">
+    <ion-button expand="block" class="custom-btn"
+    (click)="navigate('/admin-add-new-project')"
+    >New Project
+  </ion-button>
+  </div>
+
+</ion-content>

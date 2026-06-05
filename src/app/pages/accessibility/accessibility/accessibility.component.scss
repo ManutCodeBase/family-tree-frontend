@@ -1,0 +1,144 @@
+.header {
+    .back-button {
+      display: flex;
+      align-items: center;
+  
+      img {
+        width: 24px;
+        margin-right: 10px;
+        cursor: pointer;
+      }
+  
+      .page-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0;
+      }
+    }
+  }
+  
+  .accessibility-label {
+    margin-top: 20px;
+  
+    h2 {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+    }
+  }
+  
+  ion-toggle {
+    --handle-background: #ffffff;            
+    --handle-background-checked: #ffffff;    
+    --background: #cccccc;                   
+    --background-checked: #008C64;           
+  }
+
+  
+  ion-item h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  
+  ion-item p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: gray;
+  }
+  
+  .search-wrapper {
+  padding: 0 16px;
+  margin-top: 10px;
+}
+
+.custom-searchbar {
+  --background: #ffffff;
+  --border-radius: 10px;
+  --inner-padding-end: 10px;
+  --inner-padding-start: 10px;
+  --min-height: 44px;
+  border: 1px solid #dcdcdc;
+  box-shadow: none;
+
+  ion-icon {
+    color: gray;
+    font-size: 18px;
+  }
+
+  ion-input {
+    font-size: 15px;
+    --padding-start: 0;
+    --background: transparent;
+  }
+}
+.custom-searchbar {
+    --background: #ffffff;
+    --border-radius: 10px;
+    --inner-padding-end: 10px;
+    --inner-padding-start: 10px;
+    --min-height: 44px;
+    box-shadow: none;
+  
+    /* Removed border */
+    border: none;
+  
+    ion-icon {
+      color: gray;
+      font-size: 18px;
+    }
+  
+    ion-input {
+      font-size: 15px;
+      --padding-start: 0;
+      --background: transparent;
+    }
+  }
+  
+  .search-wrapper {
+  width: 100%;
+  padding: 0 16px; 
+  margin-top: 10px;
+  box-sizing: border-box;
+}
+
+.custom-searchbar {
+  width: 100%;
+  --background: #ffffff;
+  --border-radius: 10px;
+  --inner-padding-end: 10px;
+  --inner-padding-start: 10px;
+  --min-height: 44px;
+  box-shadow: none;
+  border: none;
+
+  ion-icon {
+    color: gray;
+    font-size: 18px;
+  }
+
+  ion-input {
+    font-size: 15px;
+    --padding-start: 0;
+    --background: transparent;
+  }
+}
+
+.search-container{
+    border: 1px solid rgb(238, 238, 238);
+    height:50px;
+    width: 100%;
+    padding:5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+    background-color: white;
+    border-radius: 20px;
+}
+  
+.filter-container{
+    padding: 13px;
+    height: 50px;
+    width: auto;
+    background-color: #008C64;
+    border-radius: 10px;
+}
+  

@@ -1,0 +1,340 @@
+<ion-content class="ion-padding" fullscreen>
+  <div class="header" style="position:relative; top:20px;">
+    <div class="align-horizontal" style="display: flex; align-items: space-between; justify-content: space-between;">
+      <div style="display: flex; align-items: space-between; justify-content: space-between;">
+        <div style="display: flex; gap:20px;">
+          <img src="../../../../assets/admin-profile-avatar.svg" style="width:60px; height:60px;" (click)="navigate('/admin-profile')">
+          <p style="color:#000; font-size: 20px; font-weight: bold; position: relative; bottom: 15px;"> 
+            Senzo Mokoena <br>
+            <span style="color:grey; font-size: 14px; font-weight: bold;">Admin</span>
+          </p>
+        </div>
+      </div>
+      <ion-buttons slot="end" style="position: relative; bottom:20px;" (click)="navigate('/admin-notifications')">
+        <p style="font-size: 30px;"><ion-icon name="notifications-outline"></ion-icon></p>
+      </ion-buttons>
+    </div>
+  </div>
+
+  <div class="scrollable-container">
+    <div class="main-container" style="position:relative; top:20px;">
+      <div class="search-and-filter" style="display: flex; justify-content: space-evenly;">
+        <div class="search-container" style="display: flex; gap: 10px;">
+          <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+            <ion-icon name="search-outline"></ion-icon>
+          </p>
+          <ion-input placeholder="Search..." (click)="activateSearch()"></ion-input>
+        </div>
+        <div class="filter-container">
+          <img src="../../assets/filter.png" (click)="navigate('/admin-filter')">
+        </div>
+      </div>
+    </div>
+  
+<div class="dashboard-grid" style="position: relative; top:25px;" *ngIf="!searchActivated">
+  <ion-grid style="position:relative; top:20px;">
+    <ion-row>
+      <ion-col style="justify-content: start; text-align: start;" (click)="navigate('/admin-family-members')">
+        <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;border-radius:14px;">
+          <img src="../../assets/fam-member-tile-icon.svg" style="margin-top: 15px; width: 26px; height: 26px;">
+          <p style="color:#008C64; line-height: 1px;margin-top:4px;font-weight:bold;">18</p>
+          <p style="color:#008C64; font-size:10px; font-weight:bold; line-height:1px;margin-top:2px;">Family Members</p>
+        </div>
+      </ion-col>
+      <ion-col style="justify-content: center; text-align: center;" (click)="navigate('/admin-events')">
+        <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;border-radius:14px;">
+           <img src="../../assets/cal_green_icon.svg" style="margin-top: 15px; width: 26px; height: 26px;">
+          <p style="color:#008C64; line-height: 1px;margin-top:4px;font-weight:bold;">08</p>
+          <p style="color:#008C64; font-size:10px; font-weight:bold; line-height:1px;margin-top:2px;">Events</p>
+        </div>
+      </ion-col>
+      <ion-col style="justify-content: end; text-align: end;" (click)="navigate('/admin-notifications', 'requests')">
+
+        <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;border-radius:14px;">
+          <img src="../../assets/small_green_timeline.svg" style="margin-top: 15px; width: 26px; height: 26px;">
+         <p style="color:#008C64; line-height: 1px;margin-top:4px;font-weight:bold;">03</p>
+         <p style="color:#008C64; font-size:10px; font-weight:bold; line-height:1px;margin-top:2px;">Requests</p>
+       </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</div>
+  
+    <div class="family-title" style="display: flex; justify-content: space-between; margin-top:30px;">
+      <p style="color:#000; font-size:17px; font-weight: bold;">Twala Family</p>
+      <p style="color:#008C64; font-size:14px; font-weight:100;">See All</p>
+    </div>
+  
+    <div class="full-tree-container">
+      <div class="tree-container" style="position: relative; top:25px;display: flex; text-align: center; justify-content: center;" *ngIf="!searchActivated">
+        <div class="family-tree" style="position: relative; top:45px;">
+          <div class="person">
+            <div>
+                <div *ngIf="iconsVisible" class="icon-container animated-icons">
+                    <img src="../../assets/user-svg-icon.svg" style="width:25px; height:25px" (click)="navigate('/admin-profile')">
+                    <img src="../../assets/connect-svg.svg" style="width:25px; height:25px" (click)="invite()">
+                    <img src="../../assets/add-user---svg.svg" style="width:25px; height:25px" (click)="navigate('/admin-add-member')">
+                </div>
+                <img src="../../assets/George-thwala.png" 
+                     class="family-member-profile-image" 
+                     (click)="toggleIcons()">
+            </div>
+        
+            <div class="info">
+                <p style="color:#000; font-weight: bold;">George Thwala</p>
+                <p style="font-size:10px;">
+                    <img src="../../../../assets/too_small_green_cake.svg" class="icon" style="width:20px; height:20px;"> 
+                    08 Feb 1996
+                </p>
+            </div>
+        </div>
+        
+          <div class="connector" style="display:flex; text-align: center; justify-content: center; align-items: center;">
+              <div class="plus">+</div>
+          </div>
+      
+          <div class="person">
+            <div>
+                <div *ngIf="iconsSecondVisible" class="icon-container animated-icons">
+                    <img src="../../assets/user-svg-icon.svg" style="width:25px; height:25px">
+                    <img src="../../assets/connect-svg.svg" style="width:25px; height:25px">
+                    <img src="../../assets/add-user---svg.svg" style="width:25px; height:25px">
+                </div>
+                <img src="../../assets/maria-thwala -new.png" 
+                     class="family-member-profile-image">
+            </div>
+        
+            <div class="info">
+                <p style="color:#000; font-weight: bold;">Maria Thwala</p>
+                <p style="font-size:10px;">
+                  <img src="../../../../assets/too_small_green_cake.svg" class="icon" style="width:20px; height:20px;"> 
+                    08 Feb 1996
+                </p>
+            </div>
+        </div>
+      </div>
+      </div>
+  
+      <div class="children-container" style="margin-top:80px; margin-bottom:10px; overflow-x: auto; white-space: nowrap;" *ngIf="!searchActivated">
+        <ion-grid>
+          <ion-row>
+            <ion-col style="display: flex; gap:5px">
+              <div class="child-container">
+                <img src="../../assets/George-thwala.png" style="width:35px; height:35px;">
+              </div>
+              <div class="connector" style="display:flex; text-align: center; justify-content: center; align-items: center; height:15px; width:15px; margin-top:10px;">
+               <img src="../../../../assets/add_green_new_icon.svg">
+              </div>
+              <div class="child-container">
+                <img src="../../../../assets/family-member-04.png" style="width:35px; height:35px;">
+              </div>
+            </ion-col>
+            <ion-col style="display: flex; gap:5px">
+              <div class="child-container">
+                <img src="../../../../assets/family-member-03.png" style="width:35px; height:35px;">
+              </div>
+              <div class="connector" style="display:flex; text-align: center; justify-content: center; align-items: center; height:15px; width:15px; margin-top:10px;">
+                <img src="../../../../assets/add_green_new_icon.svg">
+               </div>
+              <div class="child-container">
+                <img src="../../../../assets/family-member-02.png" style="width:35px; height:35px;">
+              </div>
+            </ion-col>
+           <ion-col style="display: flex; gap:5px">
+              <div class="child-container">
+                <img src="../../../../assets/family-member-01.png" style="width:35px; height:35px;">
+              </div>
+            </ion-col>
+            <ion-col style="display: flex; gap:5px">
+              <div class="child-container">
+                <img src="../../../../assets/family-member-01.png" style="width:35px; height:35px;">
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+      <div class="children-container" style="margin-top:30px; margin-bottom:10px; overflow-x: auto; white-space: nowrap;" *ngIf="!searchActivated">
+        <ion-grid>
+          <ion-row>
+            <ion-col style="display: flex; gap:5px">
+              <div class="child-container">
+                <img src="../../../../assets/family-member-10.png" style="width:35px; height:35px;">
+              </div>
+              <div class="connector" style="display:flex; text-align: center; justify-content: center; align-items: center; height:15px; width:15px; margin-top:10px;">
+               <img src="../../../../assets/add_green_new_icon.svg">
+              </div>
+              <div class="child-container">
+                <img src="../../../../assets/family-member-11.png" style="width:35px; height:30px;">
+              </div>
+            </ion-col>
+            <ion-col style="display: flex; gap:5px">
+              <div class="child-container">
+                <img src="../../../../assets/family-member-12.png" style="width:30px; height:30px;">
+              </div>
+              <div class="connector" style="display:flex; text-align: center; justify-content: center; align-items: center; height:15px; width:15px; margin-top:10px;">
+                <img src="../../../../assets/add_green_new_icon.svg">
+               </div>
+              <div class="child-container">
+                <img src="../../../../assets/family-member-13.png" style="width:30px; height:30px;">
+              </div>
+            </ion-col>
+           <ion-col style="display: flex; gap:5px">
+            <div class="child-container">
+              <img src="../../../../assets/family-member-14.png" style="width:30px; height:30px;">
+            </div>
+            <div class="connector" style="display:flex; text-align: center; justify-content: center; align-items: center; height:15px; width:15px; margin-top:10px;">
+              <img src="../../../../assets/add_green_new_icon.svg">
+             </div>
+            <div class="child-container">
+              <img src="../../../../assets/family-member-15.png" style="width:30px; height:30px;">
+            </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+      <div class="children-container" style="margin-top:30px; margin-bottom:150px; overflow-x: auto; white-space: nowrap;" *ngIf="!searchActivated">
+        <ion-grid>
+          <ion-row>
+            <ion-col style="display: flex; gap:5px">
+              <div class="child-container">
+                <img src="../../../../assets/child-001.png" style="width:25px; height:25px;">
+              </div>
+              <div class="child-container">
+                <img src="../../../../assets/child-002.png" style="width:25px; height:25px;">
+              </div>
+              <div class="child-container">
+                <img src="../../../../assets/child-003.png" style="width:25px; height:25px;">
+              </div>
+            </ion-col>
+            <ion-col style="display: flex; gap:5px">
+              <div class="child-container">
+                <img src="../../../../assets/child-004.png" style="width:25px; height:25px;">
+              </div>
+              <div class="child-container">
+                <img src="../../../../assets/child-005.png" style="width:25px; height:25px;">
+              </div>
+              <div class="child-container">
+                <img src="../../../../assets/child-006.png" style="width:25px; height:25px;">
+              </div>
+            </ion-col>
+           <ion-col style="display: flex; gap:5px">
+            <div class="child-container">
+              <img src="../../../../assets/child-006.png" style="width:25px; height:25px;">
+            </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+    </div> 
+  
+    <div class="helper-container" *ngIf="!searchActivated" style="margin-bottom:5px;">
+      <hr>
+      <div class="helpers">
+        <div class="helper">
+          <p>
+            <img src="../../assets/Married.svg"> Married
+          </p>
+        </div>
+        <div class="helper">
+          <p>
+            <img src="../../assets/unmarried-svg.svg"> Unmarried
+          </p>
+        </div>
+        <div class="helper">
+          <p>
+            <img src="../../assets/Link-member.svg"> Link Member
+          </p>
+        </div>
+        <div class="helper">
+          <p>
+            <img src="../../assets/Add-Member.svg"> Add Member
+          </p>
+        </div>
+        <div class="helper">
+          <p>
+            <img src="../../assets/lineage-svg.svg"> Lineage
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div *ngIf="searchActivated" class="search-list-container" style="position: relative; top:40px;">
+    <!-- Search Activated Content -->
+    <ion-row>
+        <ion-col size="12">
+            <div class="tabs-header">
+                <div 
+                    class="tab" 
+                    [class.active]="selectedSegment === 'recents'" 
+                    (click)="segmentChanged('recents')">
+                    Recents
+                </div>
+                <div
+                    class="tab" 
+                    [class.active]="selectedSegment === 'saved'" 
+                    (click)="segmentChanged('saved')">
+                    Saved Searches
+                </div>
+            </div>
+        </ion-col>
+    </ion-row>
+  
+    <ion-row>
+        <ion-col size="12">
+            <!-- Recent Searches -->
+            <ion-list *ngIf="selectedSegment === 'recents'">
+                <div *ngFor="let item of getSortedRecents()">
+                    <ion-item>
+                        <ion-label>{{ item }}</ion-label>
+                        <ion-buttons slot="end">
+                            <img src="/assets/icon/pin-icon.png" *ngIf="isPinned(item)" class="pin-icon" (click)="toggleDropdown(item, $event)">
+                            <ion-button fill="black" *ngIf="!isPinned(item)" (click)="toggleDropdown(item, $event)">
+                                <ion-icon slot="icon-only" name="ellipsis-horizontal-outline"></ion-icon>
+                            </ion-button>
+                        </ion-buttons>
+                    </ion-item>
+          
+                    <!-- Dropdown Menu -->
+                    <div *ngIf="dropdownOpen === item" class="dropdown-menu" #dropdownMenu>
+                        <button *ngFor="let option of getDropdownOptions(item)"
+                                (click)="selectDropdownOption(option, item)"
+                                [ngClass]="{ 'selected': isSelected(option) }">
+
+                            {{ option }}
+                        </button>
+                    </div>
+                </div>
+            </ion-list>
+  
+            
+            <ion-list *ngIf="selectedSegment === 'saved'">
+                <ion-item *ngFor="let item of saved">
+                    <ion-label>{{ item }}</ion-label>
+                    <ion-buttons slot="end">
+                        <img src="/assets/icon/pin-icon.png" *ngIf="isPinned(item)" class="pin-icon" (click)="toggleDropdown(item, $event)">
+                        <ion-button fill="black" *ngIf="!isPinned(item)" (click)="toggleDropdown(item, $event)">
+                            <ion-icon slot="icon-only" name="ellipsis-horizontal-outline"></ion-icon>
+                        </ion-button>
+                    </ion-buttons>
+              
+                    <!-- Saved Searches Dropdown -->
+                    <div *ngIf="dropdownOpen === item" class="dropdown-menu" #dropdownMenu>
+                        <button (click)="removeSearch(item)">
+                            Remove Search
+                        </button>
+                        <button (click)="deleteSearch(item)">
+                            Delete Search
+                        </button>
+                    </div>
+                </ion-item>
+            </ion-list>
+            
+        </ion-col>
+    </ion-row>
+  </div>
+</ion-content>

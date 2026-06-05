@@ -1,0 +1,97 @@
+<ion-content class="ion-padding" style="margin-top:20px">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/researcher-home')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Angela Smith</p>
+      </div>
+      <div style="position: relative; top:10px;" (click)="navigate('/researcher-profile')">
+        <ion-buttons slot="end" style="position: relative; bottom:20px;" (click)="navigate('/researcher-notifications')">
+          <p style="font-size: 30px;"><ion-icon name="notifications-outline"></ion-icon></p>
+        </ion-buttons>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container">
+
+    <div class="search-and-filter" style="display: flex; justify-content: space-evenly; position:relative; top: 15px;">
+
+      <div class="search-container" style="display: flex; gap: 10px;">
+        <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+          <ion-icon name="search-outline"></ion-icon>
+        </p>
+        <ion-input placeholder="Search...">
+        </ion-input>
+      </div>      
+      <div class="filter-container">
+        <img src="../../assets/filter.png" (click)="navigate('/researcher-filter')">
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="dashboard-grid" style="position: relative; top:45px;">
+    <ion-grid>
+      <ion-row>
+        <ion-col style="justify-content: start; text-align: start;">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;">
+            <img src="../../../../assets/new_add_project_icon.svg">
+            <p style="color: #008C64; line-height: 1px;">18</p>
+            <p style="color: #008C64; font-size:10px; font-weight:bold; line-height: 1px;">Family Members</p>
+          </div>
+        </ion-col>
+        <ion-col style="justify-content: center; text-align: center;">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;">
+            <img src="../../../../assets/new_findings_icon.svg">
+            <p style="color: #008C64; line-height: 1px;">08</p>
+            <p style="color: #008C64; font-size:10px; font-weight:bold; line-height: 1px;">Events</p>
+          </div>
+        </ion-col>
+        <ion-col style="justify-content: end; text-align: end;">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;">
+            <img src="../../../../assets/new-pending-member-icon.svg">
+            <p style="color: #008C64; line-height: 1px;">07</p>
+            <p style="color: #008C64; font-size:10px; font-weight:bold; line-height: 1px;">Requests</p>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div class="tree-container" style="margin-top:45px; margin-bottom:14px;">
+    <app-default-tree-diagram></app-default-tree-diagram>
+  </div>
+
+  <div class="helper-container" style="margin-bottom:20px;">
+    <hr>
+    <div class="helpers">
+      <div class="helper">
+        <p>
+          <img src="../../../../assets/add_married_icon.svg"> Married
+        </p>
+      </div>
+      <div class="helper">
+        <p>
+          <img src="../../assets/unmarried-svg.svg"> Unmarried
+        </p>
+      </div>
+      <div class="helper">
+        <p>
+          <img src="../../../../assets/link_member_green_icon.svg"> Link Member
+        </p>
+      </div>
+      <div class="helper">
+        <p>
+          <img src="../../../../assets/add_new_member_small_icon.svg"> Add Member
+        </p>
+      </div>
+      <div class="helper">
+        <p>
+          <img src="../../assets/lineage-svg.svg"> Lineage
+        </p>
+      </div>
+    </div>
+  </div>    
+
+</ion-content>

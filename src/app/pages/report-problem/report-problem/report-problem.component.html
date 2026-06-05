@@ -1,0 +1,70 @@
+<ion-content class="ion-padding">
+   <div class="header">
+     <div class="align-horizontal">
+       <div class="back-button">
+         <img
+           (click)="navigate('/settings')"
+           src="../../../../assets/new_back_button.svg"
+           alt="Back"
+         />
+         <p class="page-title">Report a problem</p>
+       </div>
+     </div>
+   </div>
+ 
+   <div class="inputs-section">
+     <div class="input-card">
+       <ion-select
+         label="Find a problem"
+         label-placement="floating"
+         [(ngModel)]="selectedProblem"
+       >
+         <ion-select-option value="Forgot password or unable to reset password">
+           Forgot password or unable to reset password
+         </ion-select-option>
+         <ion-select-option value="Profile information not saving or updating">
+           Profile information not saving or updating
+         </ion-select-option>
+         <ion-select-option value="Issues with adding or editing family members">
+           Issues with adding or editing family members
+         </ion-select-option>
+         <ion-select-option value="Erros in family relationship or connections">
+           Erros in family relationship or connections
+         </ion-select-option>
+         <ion-select-option value="Unable to upload media">
+           Unable to upload media
+         </ion-select-option>
+         <ion-select-option value="Family tree not displaying correctly">
+           Family tree not displaying correctly
+         </ion-select-option>
+         <ion-select-option value="Features not loading or working as expected">
+           Features not loading or working as expected
+         </ion-select-option>
+         <ion-select-option value="Not receiving notifications">
+           Not receiving notifications
+         </ion-select-option>
+         <ion-select-option value="Suspected unauthorized access or suspicious activity">
+           Suspected unauthorized access or suspicious activity
+         </ion-select-option>
+         <ion-select-option value="Problem with data privacy settings">
+           Problem with data privacy settings
+         </ion-select-option>
+         <ion-select-option value="Other">Other</ion-select-option>
+       </ion-select>
+ 
+       <!-- Show only if 'Other' is selected -->
+       <div class="other-option-container" *ngIf="selectedProblem === 'Other'">
+         <ion-input placeholder="Please describe the problem..."></ion-input>
+       </div>
+       
+     </div>
+ 
+     <div class="input-card">
+       <ion-select label="Would you like to escalte this to a Chat bot?" label-placement="floating">
+         <ion-select-option>Yes</ion-select-option>
+         <ion-select-option>No</ion-select-option>
+       </ion-select>
+     </div>
+   </div>
+ </ion-content>
+ 

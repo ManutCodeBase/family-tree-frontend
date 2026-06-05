@@ -1,0 +1,31 @@
+<ion-content class="ion-padding">
+ <div class="header">
+  <div class="align-horizontal">
+   <div class="back-button">
+   <img
+   (click)="navigate('/settings')"
+   src="../../../../assets/new_back_button.svg"
+   alt="Back"
+   />
+   <p class="page-title">Report a problem</p>
+   </div>
+ </div>
+ </div>
+  
+ <div class="inputs-section">
+   <div class="input-card">
+   <ion-select label="Find a problem" label-placement="floating">
+   <ion-select-option value="Yes">Yes</ion-select-option>
+   <ion-select-option value="No">No</ion-select-option>
+   </ion-select>
+   </div>
+  
+   <div class="input-card">
+   <ion-select label="Would you like to escalate this to chat box?" label-placement="floating">
+   <ion-select-option value="Yes">Yes</ion-select-option>
+   <ion-select-option value="No">No</ion-select-option>
+   </ion-select>
+   </div>
+ </div>
+  </ion-content>
+  

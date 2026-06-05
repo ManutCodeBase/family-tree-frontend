@@ -1,0 +1,77 @@
+<ion-content>
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px; position: relative; bottom:65px;left: 15px;">
+        <img (click)="navigate('/events')" src="../../../../assets/new_back_button.svg" style="position: relative; top:25px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:24px; position: relative; top:10px;">Memories</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="main-container" style="position: relative; bottom:15px; height: auto">
+
+    <div style="display: flex; justify-content: center; align-items: center;">
+      <div class="invite-card">
+        <p style="color:#000; font-size: 16px; font-weight: bold;">🌳🌞 Ngobeni Family Picnic <br>  Invitation 🌞🌳 </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/too_small_location_icon.svg">Botanical Garden, Pretoria
+        </p>
+        <p style="color:grey;font-size: 14px;"> 
+          <img src="../../../../assets/too_small_green_cake.svg">18 August 2025
+        </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/too_small_green_clock_icon.svg"> 12h00 pm
+          <img src="../../../../assets/too_small_green_clock_icon.svg"> 12h00 pm
+        </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/too_small_attendees_icon.svg"> Attendees
+          <img src="../../../../assets/too_small_attendees_icon.svg"> Attendees
+        </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/too_small_responses_icon.svg"> 15 responses
+          <img src="../../../../assets/too_small_responses_icon.svg"> 15 responses
+        </p>
+      </div>
+    </div>
+
+    <div class="memory-name-container">
+      <div class="input-card">
+        <p style="color:grey; position:relative; bottom:15px;">Memory Name</p>
+        <ion-input placeholder="Ngobeni Family Picnic" style="position:relative; bottom:37px;"></ion-input>
+      </div>
+
+      <div class="memories-grid" style="position:relative; top:25px; margin-bottom:120px;">
+        <p style="color:grey; font-size:18px; font-weight: bold;">Memories Moments</p>
+        <ion-grid>
+          <ion-row>
+            <ion-col style="align-items: start; text-align: start;">
+              <div class="image-card" (click)="navigate('/add-moment')">
+                <img src="../../../../assets/upload-picture-memory.jpg" style="width:40px; height:40px;">
+              </div>
+            </ion-col>
+            <ion-col style="align-items: end; text-align: end;">
+              <div class="image-card"(click)="navigate('/add-moment')">
+                <img src="../../../../assets/upload-picture-memory.jpg" style="width:40px; height:40px;">
+              </div>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col style="align-items: start; text-align: start;">
+              <div class="image-card"(click)="navigate('/add-moment')">
+                <img src="../../../../assets/upload-picture-memory.jpg" style="width:40px; height:40px;">
+              </div>
+            </ion-col>
+            <ion-col style="align-items: end; text-align: end;">
+              <div class="image-card"(click)="navigate('/add-moment')">
+                <img src="../../../../assets/upload-picture-memory.jpg" style="width:40px; height:40px;">
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+    </div>
+  
+  </div>
+
+</ion-content>

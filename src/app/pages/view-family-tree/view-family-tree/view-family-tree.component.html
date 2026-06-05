@@ -1,0 +1,67 @@
+<ion-content class="ion-padding" style="margin-top:20px">
+  <div class="header" style="position:relative; top:20px;">
+    <div class="align-horizontal" style="display: flex; align-items: space-between; justify-content: space-between;">
+      <div style="display: flex; align-items: space-between; justify-content: space-between;">
+        <div style="display: flex; gap:20px;">
+          <img src="../../../../assets/new_back_button.svg" style="width:30px; height:30px;"
+          (click)="navigate('/family-workspace')">
+          <img src="../../../../assets/angela_smith_svg.svg" style="width:60px; height:60px;" (click)="navigate('/profile')">
+          <p style="color:#000; font-size: 20px; font-weight: bold; position: relative; bottom: 15px;"> 
+            Angela Smith <br>
+            <span style="color:grey; font-size: 12px; font-weight: 100;">Researcher</span>
+          </p>
+        </div>
+      </div>
+      <ion-buttons slot="end" style="position: relative; bottom:20px;" (click)="navigate('/notifications')">
+        <p style="font-size: 30px;"><ion-icon name="notifications-outline"></ion-icon></p>
+      </ion-buttons>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="flex" style="display:flex; justify-content: space-between;">
+      <p style="color:#000; font-weight:bold; font-size:20px;">Twala Family</p>
+      <p style="color:#008C64; font-weight:100; font-size:17px;">See All</p>
+    </div>
+  </div>
+
+  <div class="family-tree-containmer">
+    <app-default-tree-diagram></app-default-tree-diagram>
+  </div>
+
+  <div class="action-btn-container" style="margin-top:40px;">
+   <ion-button expand="block" class="custom-btn" (click)="RequestPermission()">Request Permission</ion-button>
+  </div>
+
+  <div class="helper-container" style="position: relative; top:80px; overflow-x: auto; white-space: nowrap;">
+    <hr style="border: 1px solid grey; width: 100%;">
+    <div class="helpers" style="display: flex; gap: 25px; overflow-x: auto; flex-wrap: nowrap; white-space: nowrap;">
+      <div class="helper">
+        <p style="color:grey; font-size:10px; position:relative; bottom:10px;">
+          <img src="../../../../assets/add_married_icon.svg" style="position:relative; top:4px;"> Married
+        </p>
+      </div>
+      <div class="helper">
+        <p style="color:grey; font-size:10px; position:relative; bottom:10px;">
+          <img src="../../assets/unmarried-svg.svg" style="position:relative; top:4px;"> Unmarried
+        </p>
+      </div>
+      <div class="helper">
+        <p style="color:grey; font-size:10px; position:relative; bottom:10px;">
+          <img src="../../../../assets/link_member_green_icon.svg" style="position:relative; top:4px;"> Link Member
+        </p>
+      </div>
+      <div class="helper">
+        <p style="color:grey; font-size:10px; position:relative; bottom:10px;">
+          <img src="../../../../assets/add_new_member_small_icon.svg" style="position:relative; top:4px;"> Add Member
+        </p>
+      </div>
+      <div class="helper">
+        <p style="color:grey; font-size:10px; position:relative; bottom:10px;">
+          <img src="../../assets/lineage-svg.svg" style="position:relative; top:4px;"> Lineage
+        </p>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

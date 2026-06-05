@@ -1,0 +1,123 @@
+<ion-content class="ion-padding">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/admin-family-members')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">View Profile</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="image-container" style="display: flex; text-align: center; align-items: center; justify-content: center; position: relative; top:30px;">
+    <div class="img" (click)="presentActionSheet()">
+      <img src="../../../../assets/maria-thwala.jpg">
+    </div>
+  </div>
+  <div class="dashboard-grid" style="position: relative; top:45px;">
+    <ion-grid>
+      <ion-row>
+        <ion-col style="justify-content: start; text-align: start;">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;border-radius:14px;">
+            <img src="../../../../assets/new-pending-member-icon.svg" style="margin-top: 15px; width: 26px; height: 26px;">
+           <p style="color:#008C64; line-height: 1px;margin-top:4px;font-weight:bold;">04</p>
+           <p style="color:#008C64; font-size:10px; font-weight:bold; line-height:1px;margin-top:2px;">Parents</p>
+         </div>
+        </ion-col>
+        <ion-col style="justify-content: center; text-align: center;">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;border-radius:14px;">
+            <img src="../../../../assets/new_small_green_children.svg" style="margin-top: 15px; width: 26px; height: 26px;">
+           <p style="color:#008C64; line-height: 1px;margin-top:4px;font-weight:bold;">07</p>
+           <p style="color:#008C64; font-size:10px; font-weight:bold; line-height:1px;margin-top:2px;">Children</p>
+         </div>
+        </ion-col>
+        <ion-col style="justify-content: end; text-align: end;">
+
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;border-radius:14px;">
+            <img src="../../../../assets/new_small_green_children.svg" style="margin-top: 15px; width: 26px; height: 26px;">
+           <p style="color:#008C64; line-height: 1px;margin-top:4px;font-weight:bold;">01</p>
+           <p style="color:#008C64; font-size:10px; font-weight:bold; line-height:1px;margin-top:2px;">Marriage</p>
+         </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+</div>
+    <div class="biography-container">
+      <p class="name">Marium Ramodik</p>
+      <p class="section-title">Biography</p>
+      <p class="bio-text">
+      <span style="color:#8B8688; font-weight:bold; font-size: 16px;">Marium Ramodike</span> 
+        was a beacon of wisdom and resilience in her community. 
+        Born and raised in the lush landscapes of Limpopo, she married the love 
+        of her life, Thato Ramodike, in 1780. Together, they built a thriving 
+        household centered on love, family, and cultural values. Marium dedicated 
+        her life to nurturing her children and sharing her knowledge with others in 
+        the community, particularly teaching life skills and traditional customs.
+        <br>
+        <br>
+        Her legacy lives on through her descendants, who still honor her values. 
+        Marium passed away peacefully on October 15, 1835, leaving behind a lineage 
+        deeply rooted in the strength and unity she fostered throughout her life..
+      </p>
+    </div>
+  
+    <div class="action-more-data">
+      <ion-grid>
+        <ion-row>
+          <ion-col class="column-style">
+            <p class="label">Date of Birth</p>
+            <div class="container" style="display: flex; text-align: center; align-items: center; gap:10px; align-items: center;">
+              <img src="../../../../assets/too_small_green_cake.svg">
+              <p class="info-text">18 August 1960</p>
+            </div>
+          </ion-col>
+          <ion-col class="column-style">
+            <p class="label">Place of Birth</p>
+            <div class="container" style="display: flex; text-align: center; align-items: center; gap:10px; align-items: center;">
+              <img src="../../../../assets/too_small_green_cake.svg">
+              <p class="info-text">George Mukhari</p>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  
+    <div class="recents-events-data">
+      <div class="title" style="display: flex; justify-content: space-between;">
+        <p style="color:#000; font-size: 15px;font-weight:bold;">Recent Memories</p>
+        <p style="color:#008C64; font-weight: 100; font-size: 14px;">See All</p>
+      </div>
+  
+
+    <div class="grid-events">
+      <ion-grid>
+        <ion-row>
+          <ion-col>
+            <div class="img-container">
+              <img src="../../../../assets/event-memory-001.jpg">
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="img-container">
+              <img src="../../../../assets/event-memory-02.jpg">
+            </div>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>
+            <div class="img-container">
+              <img src="../../../../assets/new-memory-img001.jpg">
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="img-container">
+              <img src="../../../../assets/new-memory-img002.jpg">
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </div>
+
+
+
+</ion-content>

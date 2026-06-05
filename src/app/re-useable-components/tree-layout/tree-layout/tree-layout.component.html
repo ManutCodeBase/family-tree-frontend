@@ -1,0 +1,107 @@
+
+<div #treeWrapper class="family-tree-wrapper">
+  <div class="family-tree-container">
+    <!-- Parents Row -->
+    <div class="parents-row">
+      <div class="family-card male">
+        <!-- Functional Icons (toggle visibility) -->
+        <div class="functional-icons" *ngIf="showIcons" style="display:flex; gap:5px; justify-content: space-between">
+          <ion-icon name="link-outline" (click)="invite()"></ion-icon>
+          <ion-icon name="person-add-outline" (click)="navigate('add-family-member')"></ion-icon>
+          <ion-icon name="person-outline" (click)="navigate('profile')"></ion-icon>
+        </div>
+    
+        <!-- Avatar triggers toggle -->
+        <!-- <ion-icon name="person-circle-outline" class="avatar-icon" (click)="toggleIcons()"></ion-icon> -->
+         <img src="../../../../assets/George-thwala.png" class="avatar-icon" (click)="toggleIcons()">
+        <div class="name">George Twala</div>
+        <div class="details" style="display:flex; gap: 10px;">
+          <img src="../../../../assets/new-gren-cake-icon.svg"> 08 Feb 1996
+        </div>
+        <ion-icon name="add-circle-outline" (click)="addChild()"></ion-icon>
+      </div>
+    
+      <div class="connector" style="display:flex; text-align:center; justify-content:center; align-items:center;">
+        <div class="plus">+</div>
+      </div>
+    
+      <div class="family-card female">
+        <img src="../../../../assets/maria-thwala -new.png" class="avatar-icon" (click)="toggleIcons()">
+        <div class="name">Maria Twala</div>
+        <div class="details" style="display:flex; gap: 10px;">
+          <img src="../../../../assets/new-gren-cake-icon.svg"> 08 Feb 1999
+        </div>
+        <ion-icon name="add-circle-outline" (click)="addChild()"></ion-icon>
+      </div>
+    </div>
+    
+  
+    <!-- Connection from Parents to Children -->
+    <div class="connection" *ngIf="children.length > 0">
+      <svg width="200" height="60">
+        <line x1="0" y1="0" x2="200" y2="0" stroke="#aaa" stroke-width="2" />
+        <line x1="100" y1="0" x2="100" y2="60" stroke="#aaa" stroke-width="2" />
+      </svg>
+    </div>
+  
+    <!-- Children Section -->
+    <div class="child-row" style="margin-left:15px; margin-right:15px;">
+      <div *ngFor="let child of children; let i = index" class="child-block">
+  
+        <!-- Child + Spouse Row -->
+        <div class="child-spouse-row">
+          <!-- Connection Line Between Child & Spouse -->
+          <svg *ngIf="child.spouse" class="spouse-line" height="30" width="300">
+            <line x1="0" y1="15" x2="300" y2="15" stroke="#aaa" stroke-width="2" />
+          </svg>
+  
+          <!-- Child Card -->
+          <div class="family-card male">
+            <!-- <ion-icon name="person-circle-outline" class="avatar-icon"></ion-icon> -->
+            <img src="../../../../assets/real_child_image.png" class="avatar-icon">
+            <div class="details" style="display:flex; gap: 10px;">
+              <img src="../../../../assets/new-gren-cake-icon.svg"> 08 Feb 1999
+            </div>
+            <div class="icons-action" style="position:relative; top:10px;">
+              <ion-icon name="heart-circle-outline" (click)="addSpouse(child)"></ion-icon>
+              <ion-icon name="person-add-outline" (click)="addSibling(i)"></ion-icon>
+            </div>
+          </div>
+  
+          <!-- Spouse Card -->
+          <div *ngIf="child.spouse" class="family-card female">
+            <img src="../../../../assets/real_child_image_02.png" class="avatar-icon">
+            <div class="details" style="display:flex; gap: 10px;">
+              <img src="../../../../assets/new-gren-cake-icon.svg"> 08 Feb 1999
+            </div>
+            <div class="icons-action colorful-icons disabled-icons" style="position:relative; top:10px;">
+              <ion-icon name="heart-circle-outline"></ion-icon>
+              <ion-icon name="person-add-outline"></ion-icon>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Vertical Line to Siblings -->
+        <svg *ngIf="child.siblings.length > 0" class="sibling-connector" height="40" width="2">
+          <line x1="1" y1="0" x2="1" y2="40" stroke="#aaa" stroke-width="2" />
+        </svg>
+  
+        <!-- Sibling Row -->
+        <div class="sibling-row" *ngIf="child.siblings.length > 0">
+          <!-- Horizontal connector -->
+          <svg class="horizontal-line" [attr.width]="child.siblings.length * 160" height="20">
+            <line x1="0" y1="10" [attr.x2]="child.siblings.length * 160" y2="10" stroke="#aaa" stroke-width="2" />
+          </svg>
+  
+          <div *ngFor="let sibling of child.siblings" class="family-card male">
+            <img src="../../../../assets/child-small-image.png" class="avatar-icon">
+            <div class="details" style="display:flex; gap: 10px;">
+              <img src="../../../../assets/new-gren-cake-icon.svg"> 08 Feb 1999
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,70 @@
+<ion-content class="ion-padding">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; justify-content: space-between;">
+      <div class="back-button">
+        <img (click)="navigate('/admin-home')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px;">
+      </div>
+      <div class="action-text">
+        <p style="color:#008C64; font-size: 16px; position: relative; top:15px; font-weight: bold;"
+         (click)="resetAll()">Reset all</p>
+      </div>
+    </div>
+  </div>
+
+<div class="main-container">
+   <div class="whole-input" style="position: relative; top:35px;">
+    <p class="label" style="color:#000; font-weight: bold;">Enter First Name</p>
+    <div class="input-card" style="display: flex; gap:10px;">
+      <ion-input placeholder="Name"></ion-input>
+    </div>
+   </div>
+
+   <div class="whole-input" style="position: relative; top:35px;">
+    <p class="label" style="color:#000; font-weight: bold;">Enter Last Name</p>
+    <div class="input-card" style="display: flex; gap:10px;">
+      <ion-input placeholder="Last Name"></ion-input>
+    </div>
+   </div>
+
+   <div class="filter-container" style="position: relative; top:55px;">
+    <h3 style="position: relative; bottom:12px">Age</h3>
+    <ion-item>
+      <ion-range 
+        dualKnobs="true" min="18" max="60" step="1" [(ngModel)]="ageRange">
+        <ion-label slot="start">18</ion-label>
+        <ion-label slot="end">60</ion-label>
+      </ion-range>
+    </ion-item>
+    <p style="font-style: italic; font-size: 12px; color:grey;">
+      Selected Age Range: {{ ageRange.lower }} - {{ ageRange.upper }}
+    </p>
+  </div>
+  
+  <div class="whole-input" style="position: relative; top:75px;">
+    <p class="label" style="color:#000; font-weight: bold;">Location</p>
+    <div class="input-card" style="display: flex; gap:10px;">
+      <ion-input placeholder="Select Area"></ion-input>
+    </div>
+  </div>
+
+  <div class="filter-container" style="position: relative; top:90px;">
+    <h3 style="position: relative; bottom:12px">Distance</h3>
+    <ion-item>
+      <ion-range 
+        dualKnobs="true" min="18" max="60" step="1" [(ngModel)]="distanceRange">
+        <ion-label slot="start">0</ion-label>
+        <ion-label slot="end">160</ion-label>
+      </ion-range>
+    </ion-item>
+    <p style="font-style: italic; font-size: 12px; color:grey;">
+      Selected Distnce Range: {{ distanceRange.lower }} - {{ distanceRange.upper }}
+    </p>
+  </div>
+  
+  </div>
+
+  <div class="action-btn-container" style="position: relative; top:110px;">
+    <ion-button expand="block" class="custom-btn" (click)="filter()">Search</ion-button>
+  </div>
+
+</ion-content>

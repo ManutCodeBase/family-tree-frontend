@@ -1,0 +1,96 @@
+<ion-content class="ion-padding">
+
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/events')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Add Event</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container" style="margin-top: 40px;">
+
+    <div class="center" style="display: flex; text-align: center; align-items: center; justify-content: center;">
+      <div (click)="presentActionSheet()">
+        <img src="../../../../assets/add-image-thumbnail.png">
+      </div>
+    </div>
+    
+    <div class="title" style="padding: 2px;">
+      <p style="color:#000; font-weight:bold; font-size:18px;">Events information</p>
+    </div>
+
+    <div class="inputs-container">
+
+      <div class="input-card">
+        <p style="color:grey; font-size: 14px; font-weight:100;">Event name</p>
+        <ion-input placeholder="Ngobeni Family Picnic Invitation" style="position: relative;bottom:25px;"></ion-input>
+      </div>
+
+      <div class="input-card" style="position: relative; top:15px;">
+        <div style="display: flex; justify-content: space-between;">
+          <p style="color:grey; font-size: 14px; font-weight:100;">Date</p>
+          <p (click)="openDatePicker()"><img src="../../../../assets/too_small_green_calendar.svg" 
+            style="width:17px; height:17px;"></p>
+        </div>        
+        <p style="color:grey; font-size:14px; position: relative; bottom:40px;">
+          {{ selectedDate || 'Select a date' }}
+        </p>
+      </div>
+
+      <div class="input-card" style="position: relative; top:30px;">
+        <div style="display: flex; justify-content: space-between;">
+          <p style="color:grey; font-size: 14px; font-weight:100;">Time</p>
+          <p (click)="openTimePicker()">
+            <img src="../../../../assets/too_small_green_clock_icon.svg" style="width:17px; height:17px;">
+          </p>
+        </div>        
+        <p style="color:grey; font-size:14px; position: relative; bottom:40px;">
+          {{ selectedTime || 'Select a time' }}
+        </p>
+      </div>
+
+      <div class="input-card" style="position: relative; top:45px; display: flex; justify-content: space-between;">
+        <div>
+          <p style="color:grey; font-size: 14px; font-weight:100;">Venue</p>
+          <ion-input placeholder="Botanical Garden" style="position: relative;bottom:25px;"></ion-input>
+        </div>
+        <div>
+          <p><img src="../../../../assets/too_small_location_icon.svg" style="width: 17px; height:17px;"></p>
+        </div>
+      </div>
+
+      <div class="input-card" style="position: relative; top:55px;">
+        <p style="color:grey; font-size: 14px; font-weight:100;">Amount</p>
+        <ion-input placeholder="R200" style="position: relative;bottom:25px;"></ion-input>
+      </div>
+
+      <div class="input-card" style="position: relative; top:65px;">
+        <p style="color:grey; font-size: 14px; font-weight:100;">Pledge</p>
+        <ion-select label-placement="floating" style="position: relative; bottom:35px;">
+          <ion-select-option value="pledge-1">Pledge 1</ion-select-option>
+        </ion-select>
+      </div>
+
+      <div class="input-card" style="position: relative; top:75px; display: flex; justify-content: space-between;">
+        <p style="color:grey; font-size: 14px; font-weight:100;">Collaborate with</p>
+        <p style="padding-right: 10px;">
+          <img src="../../../../assets/add_external_member_icon.svg" (click)="openCollaborateModal()" style="cursor: pointer;">
+        </p>
+      </div>
+      
+      <div class="input-card" style="position: relative; top:85px; height:180px;">
+        <p style="color:grey; font-size: 14px; font-weight:100;">Letter of invitation</p>
+        <ion-textarea placeholder="Enter a text a here..." style="position: relative; bottom:15px;"></ion-textarea>
+      </div>
+
+    </div>
+    
+  </div>
+
+  <div class="action-btn-container" style="position: relative; top:90px; margin-bottom: 120px;">
+    <ion-button expand="block" class="custom-btn" (click)="navigate('/add-attendees')">Add Attendees</ion-button>
+  </div>
+
+</ion-content>

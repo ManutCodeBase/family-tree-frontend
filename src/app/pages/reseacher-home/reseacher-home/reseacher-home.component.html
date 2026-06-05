@@ -1,0 +1,143 @@
+<ion-content class="ion-padding" class="custom-ion-content">
+  <div class="header" style="position:relative; top:20px;">
+    <div class="align-horizontal" style="display: flex; align-items: space-between; justify-content: space-between;">
+      <div style="display: flex; align-items: space-between; justify-content: space-between;">
+        <div style="display: flex; gap:20px;">
+          <img src="../../../../assets/angela_smith_svg.svg" style="width:60px; height:60px;" 
+          (click)="navigate('/researcher-profile')">
+          <p style="color:#000; font-size: 20px; font-weight: bold; position: relative; bottom: 15px;"> 
+            Angela Smith <br>
+            <span style="color:#000; font-size: 12px; font-weight: bold;">Researcher</span>
+          </p>
+        </div>
+      </div>
+      <ion-buttons slot="end" style="position: relative; bottom:20px;" (click)="navigate('/researcher-Notifications')">
+        <p style="font-size: 30px;"><ion-icon name="notifications-outline"></ion-icon></p>
+      </ion-buttons>
+    </div>
+  </div>
+  <div class="main-container" style="position:relative; top:20px;">
+    <div class="search-and-filter" style="display: flex; justify-content: space-evenly;">
+      <div class="search-container" style="display: flex; gap: 10px;">
+        <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+          <ion-icon name="search-outline"></ion-icon>
+        </p>
+        <ion-input placeholder="Search..." (click)="activateSearch()"></ion-input>
+      </div>
+      <div class="filter-container">
+        <img src="../../assets/filter.png" (click)="navigate('/researcher-filter')">
+      </div>
+    </div>
+  </div>
+
+ 
+  <div class="dashboard-grid" style="position: relative; top:25px;" *ngIf="!searchActivated">
+    <ion-grid style="position:relative; top:20px;">
+      <ion-row>
+        <ion-col style="justify-content: start; text-align: start;" (click)="navigate('/research-projects')">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;border-radius:14px;">
+            <img src="../../assets/research-project-icon.svg" style="margin-top: 15px; width: 26px; height: 26px;">
+            <p style="color:#008C64; line-height: 1px;margin-top:4px;font-weight:bold;">20</p>
+            <p style="color:#008C64; font-size:10px; font-weight:bold; line-height:1px;margin-top:2px;">Research Projects</p>
+          </div>
+        </ion-col>
+        <ion-col style="justify-content: center; text-align: center;" (click)="navigate('/researcher-Notifications')">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;border-radius:14px;">
+             <img src="../../assets/research-request-icon.svg" style="margin-top: 15px; width: 26px; height: 26px;">
+            <p style="color:#008C64; line-height: 1px;margin-top:4px;font-weight:bold;">02</p>
+            <p style="color:#008C64; font-size:10px; font-weight:bold; line-height:1px;margin-top:2px;">Requests</p>
+          </div>
+        </ion-col>
+        <ion-col style="justify-content: end; text-align: end;" (click)="navigate('/pending-members')">
+  
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;border-radius:14px;">
+            <img src="../../assets/pending-icon.svg" style="margin-top: 15px; width: 26px; height: 26px;">
+           <p style="color:#008C64; line-height: 1px;margin-top:4px;font-weight:bold;">52</p>
+           <p style="color:#008C64; font-size:10px; font-weight:bold; line-height:1px;margin-top:2px;">Pending Members</p>
+         </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div class="tree-container" style="position: relative; top:100px; display: flex; text-align: center; justify-content: center;" *ngIf="!searchActivated">
+      <app-researcher-tree-diagram></app-researcher-tree-diagram>
+  </div>
+
+  <div *ngIf="searchActivated" class="search-list-container" style="position: relative; top:40px;">
+      
+    <ion-row>
+        <ion-col size="12">
+            <div class="tabs-header">
+                <div 
+                    class="tab" 
+                    [class.active]="selectedSegment === 'recents'" 
+                    (click)="segmentChanged('recents')">
+                    Recents
+                </div>
+                <div
+                    class="tab" 
+                    [class.active]="selectedSegment === 'saved'" 
+                    (click)="segmentChanged('saved')">
+                    Saved Searches
+                </div>
+            </div>
+        </ion-col>
+    </ion-row>
+  
+    <ion-row>
+        <ion-col size="12">
+            <!-- Recent Searches -->
+            <ion-list *ngIf="selectedSegment === 'recents'">
+                <div *ngFor="let item of getSortedRecents()">
+                    <ion-item>
+                        <ion-label>{{ item }}</ion-label>
+                        <ion-buttons slot="end">
+                            <img src="/assets/icon/pin-icon.png" *ngIf="isPinned(item)" class="pin-icon" (click)="toggleDropdown(item, $event)">
+                            <ion-button fill="black" *ngIf="!isPinned(item)" (click)="toggleDropdown(item, $event)">
+                                <ion-icon slot="icon-only" name="ellipsis-horizontal-outline"></ion-icon>
+                            </ion-button>
+                        </ion-buttons>
+                    </ion-item>
+          
+                    <!-- Dropdown Menu -->
+                    <div *ngIf="dropdownOpen === item" class="dropdown-menu" #dropdownMenu>
+                        <button *ngFor="let option of getDropdownOptions(item)"
+                                (click)="selectDropdownOption(option, item)"
+                                [ngClass]="{ 'selected': isSelected(option) }">
+
+                            {{ option }}
+                        </button>
+                    </div>
+                </div>
+            </ion-list>
+  
+            
+            <ion-list *ngIf="selectedSegment === 'saved'">
+                <ion-item *ngFor="let item of saved">
+                    <ion-label>{{ item }}</ion-label>
+                    <ion-buttons slot="end">
+                        <img src="/assets/icon/pin-icon.png" *ngIf="isPinned(item)" class="pin-icon" (click)="toggleDropdown(item, $event)">
+                        <ion-button fill="black" *ngIf="!isPinned(item)" (click)="toggleDropdown(item, $event)">
+                            <ion-icon slot="icon-only" name="ellipsis-horizontal-outline"></ion-icon>
+                        </ion-button>
+                    </ion-buttons>
+              
+                    <!-- Saved Searches Dropdown -->
+                    <div *ngIf="dropdownOpen === item" class="dropdown-menu" #dropdownMenu>
+                        <button (click)="removeSearch(item)">
+                            Remove Search
+                        </button>
+                        <button (click)="deleteSearch(item)">
+                            Delete Search
+                        </button>
+                    </div>
+                </ion-item>
+            </ion-list>
+            
+        </ion-col>
+    </ion-row>
+</div>
+
+
+</ion-content>

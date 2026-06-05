@@ -1,0 +1,69 @@
+<ion-content class="ion-padding">
+
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/researcher-events')" src="../../../../assets/foto_Perfil.jpg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Events</p>
+      </div>
+      <div style="position: relative; top:10px;" (click)="navigate('/researcher-profile')">
+        <img src="../.././../../assets/avatar-image-small.jpg">
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="search-and-filter" style="display: flex; justify-content: space-evenly; position: relative; top: 35px;">
+      <div class="search-container" style="display: flex; gap: 10px;">
+        <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+          <ion-icon name="search-outline"></ion-icon>
+        </p>
+        <ion-input placeholder="Search..."></ion-input>
+      </div>
+      <div class="filter-container">
+        <img src="../../assets/filter.png">
+      </div>
+    </div>
+  </div>
+
+  <div class="upcoming-events-container" style="position: relative; top:70px; margin-bottom: 15px;">
+    <div class="upcoming-card" style="display: flex; gap:15px; margin-bottom: 10px;">
+      <div class="img-container" style="position: relative; top:35px;">
+        <img src="../../../../assets/event-card-img.png">
+      </div>
+      <div class="details-container" style="position: relative; bottom:12px;">
+        <p class="title" style="color:#000; font-size: 16px; font-weight: bold;">Ngobeni Family Picnic <br> Invitation</p>
+        <p style="color:grey; font-size: 14px; line-height: 10px;"><img src="../../../../assets/location_smallest.jpg"> Botanical Gardens</p>
+        <p style="color:grey; font-size: 14px; line-height: 10px;"><img src="../../../../assets/calender_smallest.jpg"> 18 Auguts 2025</p>
+        <p style="color:grey; font-size: 14px; line-height: 10px;"><img src="../../../../assets/clock_smallest.jpg"> 13:00</p>
+      </div>
+    </div>
+
+    <div class="upcoming-card" style="display: flex; gap:15px;  margin-bottom: 20px;">
+      <div class="img-container" style="position: relative; top:35px;">
+        <img src="../../../../assets/event-card-img-002.png">
+      </div>
+      <div class="details-container" style="position: relative; bottom:12px; margin-bottom: 20px;">
+        <p class="title" style="color:#000; font-size: 16px; font-weight: bold;">Sipho's 21st Birthday <br> Celebration</p>
+        <p style="color:grey; font-size: 14px; line-height: 10px;"><img src="../../../../assets/location_smallest.jpg"> Stev Biko</p>
+        <p style="color:grey; font-size: 14px; line-height: 10px;"><img src="../../../../assets/calender_smallest.jpg"> 13 January 2025</p>
+        <p style="color:grey; font-size: 14px; line-height: 10px;"><img src="../../../../assets/clock_smallest.jpg"> 12:00</p>
+      </div>
+    </div>
+
+    <div class="upcoming-card" style="display: flex; gap:15px; margin-bottom: 20px;">
+      <div class="img-container" style="position: relative; top:35px;">
+        <img src="../../../../assets/event-card--03.png">
+      </div>
+      <div class="details-container" style="position: relative; bottom:12px;">
+        <p class="title" style="color:#000; font-size: 16px; font-weight: bold;">Kim Mabena's Graduation <br> Party</p>
+        <p style="color:grey; font-size: 14px; line-height: 10px;"><img src="../../../../assets/location_smallest.jpg"> Mamelodi</p>
+        <p style="color:grey; font-size: 14px; line-height: 10px;"><img src="../../../../assets/calender_smallest.jpg"> 24 March 2025</p>
+        <p style="color:grey; font-size: 14px; line-height: 10px;"><img src="../../../../assets/clock_smallest.jpg"> 10:00</p>
+      </div>
+    </div>
+
+  </div>
+
+
+</ion-content>

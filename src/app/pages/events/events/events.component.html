@@ -1,0 +1,135 @@
+<ion-content class="ion-padding" style="margin-top:20px;">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/home')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Event and Memories</p>
+      </div>
+      <div style="position: relative; top:10px;" (click)="navigate('/profile')">
+        <img src="../.././../../assets/new_profile_img.svg">
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="search-and-filter" style="display: flex; justify-content: space-evenly; position: relative; top: 35px;">
+      <div class="search-container" style="display: flex; gap: 10px;">
+        <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+          <ion-icon name="search-outline"></ion-icon>
+        </p>
+        <ion-input placeholder="Search..." 
+        [(ngModel)]="searchTerm" 
+        (ionInput)="filterEvents()">
+        </ion-input>
+      </div>      
+      <div class="filter-container">
+        <img src="../../assets/filter.png">
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid" style="position: relative; top:65px;">
+    <ion-grid>
+      <ion-row>
+        <ion-col style="justify-content: start; text-align: start;">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;border-radius:14px;">
+            <img src="../../../../assets/small_green_events.svg" style="margin-top: 15px; width: 26px; height: 26px;">
+           <p style="color:#008C64; line-height: 1px;margin-top:4px;font-weight:bold;">02</p>
+           <p style="color:#008C64; font-size:10px; font-weight:bold; line-height:1px;margin-top:2px;">Events</p>
+         </div>
+        </ion-col>
+        <ion-col style="justify-content: center; text-align: center;">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;border-radius:14px;"
+            (click)="navigate('/memories')">
+            <img src="../../../../assets/small_green_memories.svg" style="margin-top: 15px; width: 26px; height: 26px;">
+           <p style="color:#008C64; line-height: 1px;margin-top:4px;font-weight:bold;">08</p>
+           <p style="color:#008C64; font-size:10px; font-weight:bold; line-height:1px;margin-top:2px;">Memories</p>
+         </div>
+        </ion-col>
+        <ion-col style="justify-content: end; text-align: end;">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;border-radius:14px;"
+          (click)="navigate('/timeline')">
+            <img src="../../../../assets/small_green_timeline.svg" style="margin-top: 15px; width: 26px; height: 26px;">
+           <p style="color:#008C64; line-height: 1px;margin-top:4px;font-weight:bold;">03</p>
+           <p style="color:#008C64; font-size:10px; font-weight:bold; line-height:1px;margin-top:2px;">Timeline</p>
+         </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Tabs -->
+  <div style="display: flex; justify-content: space-around; border-bottom: 1px solid lightgray; position: relative; top: 70px;">
+    <div 
+      (click)="activeTab = 'upcoming'" 
+      [ngStyle]="{ 
+        'border-bottom': activeTab === 'upcoming' ? '3px solid #008C64' : 'none', 
+        'color': activeTab === 'upcoming' ? '#008C64' : 'gray' 
+      }"
+      style="font-weight: bold; font-size: 16px; padding-bottom: 10px; cursor: pointer;">
+      Upcoming Events
+    </div>
+    <div 
+      (click)="activeTab = 'myEvents'" 
+      [ngStyle]="{ 
+        'border-bottom': activeTab === 'myEvents' ? '3px solid #008C64' : 'none', 
+        'color': activeTab === 'myEvents' ? '#008C64' : 'gray' 
+      }"
+      style="font-weight: bold; font-size: 16px; padding-bottom: 10px; cursor: pointer;">
+      My Events
+    </div>
+  </div>
+
+  <div class="upcoming-events-container" style="position: relative; top:70px; margin-bottom: 15px;">
+    
+    <!-- Upcoming Events -->
+    <ng-container *ngIf="activeTab === 'upcoming'">
+      <div *ngFor="let event of filteredEvents" class="upcoming-card" style="display: flex; gap:15px; margin-bottom: 20px;">
+        <div class="img-container" style="position: relative; top:35px;">
+          <img [src]="event.image">
+        </div>
+        <div class="details-container" style="position: relative; bottom:12px;" (click)="navigate('/view-event')">
+          <p class="title" style="color:#000; font-size: 16px; font-weight: bold;">{{ event.title }}</p>
+          <p style="color:grey; font-size: 14px; line-height: 10px;">
+            <img src="../../../../assets/too_small_location_icon.svg"> {{ event.location }}
+          </p>
+          <p style="color:grey; font-size: 14px; line-height: 10px;">
+            <img src="../../../../assets/too_small_green_cake.svg"> {{ event.date }}
+          </p>
+          <p style="color:grey; font-size: 14px; line-height: 10px;">
+            <img src="../../../../assets/too_small_green_clock_icon.svg"> {{ event.time }}
+          </p>
+        </div>
+      </div>
+    </ng-container>
+<!--my event-->
+    <ng-container *ngIf="activeTab === 'myEvents'">
+      <div *ngIf="myEvents.length > 0; else noEvents">
+        <div *ngFor="let event of myEvents" class="upcoming-card" style="display: flex; gap:15px; margin-bottom: 20px;">
+          <div class="img-container" style="position: relative; top:35px;">
+            <img [src]="event.image">
+          </div>
+          <div class="details-container" style="position: relative; bottom:12px;" (click)="navigate('/view-my-event')">
+            <p class="title" style="color:#000; font-size: 16px; font-weight: bold;">{{ event.title }}</p>
+            <p style="color:grey; font-size: 14px; line-height: 10px;">
+              <img src="../../../../assets/too_small_location_icon.svg"> {{ event.location }}
+            </p>
+            <p style="color:grey; font-size: 14px; line-height: 10px;">
+              <img src="../../../../assets/too_small_green_cake.svg"> {{ event.date }}
+            </p>
+            <p style="color:grey; font-size: 14px; line-height: 10px;">
+              <img src="../../../../assets/too_small_green_clock_icon.svg"> {{ event.time }}
+            </p>
+          </div>
+        </div>
+      </div>
+      <ng-template #noEvents>
+        <p style="text-align: center; color: grey;">No events found.</p>
+      </ng-template>
+    </ng-container>
+  </div>
+
+  <div class="action-btn-container" style="position: relative; top:80px; margin-bottom:120px;">
+    <ion-button expand="block" class="custom-btn" (click)="navigate('/add-event')">Add Event</ion-button>
+  </div>
+</ion-content>

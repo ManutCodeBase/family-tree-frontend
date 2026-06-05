@@ -1,0 +1,29 @@
+.input-card{
+    border-radius: 25px;
+    border: 1px solid grey;
+    height: 60px;
+    width: 100%;
+    padding: 10px;
+}
+
+.inner-card{
+    border-radius: 25px;
+    border: 1px solid grey;
+    height: 150px;
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.custom-btn{
+    --background: #008C64;;
+    --border-radius: 30px;
+    --box-shadow:none;
+    height:60px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 20px;
+}

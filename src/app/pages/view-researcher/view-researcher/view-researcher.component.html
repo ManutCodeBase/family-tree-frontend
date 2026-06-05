@@ -1,0 +1,108 @@
+<ion-content class="ion-padding">
+
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/home')" src="../../../../assets/foto_Perfil.jpg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">View Profile</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="image-container" style="display: flex; text-align: center; align-items: center; justify-content: center; position: relative; top:30px;">
+    <div class="img" (click)="presentActionSheet()">
+      <img src="../../../../assets/reseacher-image.jpg">
+    </div>
+  </div>
+
+  <div class="dashboard-grid" style="position: relative; top:45px;">
+      <ion-grid>
+        <ion-row>
+          <ion-col style="justify-content: center; text-align: center;">
+            <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;">
+              <img src="../../../../assets/projects_smallest.jpg">
+              <p style="color:#88d100; line-height: 1px;">03</p>
+              <p style="color:#88d100; font-size:10px; font-weight:100; line-height: 1px;">Projects Done</p>
+            </div>
+          </ion-col>
+          <ion-col style="justify-content: start; text-align: start;">
+            <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;">
+              <img src="../../assets/family-members.jpg">
+              <p style="color:#88d100; line-height: 1px;">03</p>
+              <p style="color:#88d100; font-size:10px; font-weight:100; line-height: 1px;">Members Found</p>
+            </div>
+          </ion-col>
+          <ion-col style="justify-content: end; text-align: end;">
+            <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;">
+              <img src="../../../../assets/qualification_samllest.jpg">
+              <p style="color:#88d100; line-height: 1px;">03</p>
+              <p style="color:#88d100; font-size:10px; font-weight:100; line-height: 1px;">Qualifications</p>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+  </div>
+
+  <div class="biography-container" style="position: relative; top:35px; padding:20px;">
+    <p style="color:#000; font-weight: bold; font-size: 25px;">Biography</p>
+    <p style="color:#000; font-size: 22px; font-weight: 500;">
+      I am Dr. Sarah Lee, a passionate genealogy researcher from the Eastern Cape, 
+      South Africa, with a lifelong dedication to uncovering and preserving family 
+      histories. I hold a BSc in Genealogy and earned my PhD from the University of 
+      Cape Town, where my studies focused on innovative approaches to ancestral 
+      research and documentation. Over the years, I have also earned certifications 
+      such as PLCGS and NGS, and I am honored to have received an honorary doctorate 
+      in recognition of my contributions to the field. 
+      My work revolves around helping individuals and families discover their ancestral 
+      roots, weaving together historical records, oral traditions, and modern research 
+      techniques to create a comprehensive picture of their lineage. I believe that 
+      understanding where we come from provides a profound sense of identity and 
+      belonging, and I am deeply committed to ensuring these histories are preserved 
+      for future generations.
+      In addition to conducting independent research, I enjoy collaborating with 
+      fellow genealogists, historical organizations, and families passionate about 
+      their heritage. For research inquiries or collaborative opportunities, I can 
+      be reached at DrLeegmail.com. I look forward to working with others to bring 
+      their family stories to life.
+    </p>
+  </div>
+
+  <div class="action-more-data" style="display: flex; gap:20px; padding: 20px;">
+    <div style="text-align:center; align-items: center; width: 150px; height:100px;">
+      <div class="container" style="text-align: center; align-items: center; gap:10px;  align-items: center;">
+        <p style="color:grey; font-weight: bold; font-size:12px;">Education</p>
+        <p style="color:grey; font-size: 10px; font-weight: 100; position:relative; bottom:10px;">UCT</p>
+      </div>
+    </div>
+    <div style="text-align:center; align-items: center; width: 150px; height:100px;">
+      <div class="container" style="text-align: center; align-items: center; gap:10px; align-items: center;">
+        <p style="color:grey; font-weight: bold; font-size:12px;">Contact</p>
+        <p style="color:grey; font-size: 10px; font-weight: 100; position:relative; bottom:10px;">+27 546252433</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="recents-events-data">
+    <div class="title" style="display: flex; justify-content: space-between;">
+      <p style="color:#000; font-size: 16px; font-weight:bold">Recent  Projects</p>
+    </div>
+
+    <div class="grid-events" style="margin-bottom:50px;">
+      <ion-grid>
+        <ion-row>
+          <ion-col>
+            <div class="img-container">
+              <img src="../../../../assets/event-memory-001.jpg">
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="img-container">
+              <img src="../../../../assets/event-memory-02.jpg">
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </div>
+
+</ion-content>

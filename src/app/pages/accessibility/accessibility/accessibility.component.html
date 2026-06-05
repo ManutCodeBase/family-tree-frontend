@@ -1,0 +1,66 @@
+<ion-content class="ion-padding">
+  
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img src="../../../../assets/new_back_button.svg" 
+             style="position: relative; top:17px; width: 40px; height:40px" 
+             (click)="navigate('/settings')">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:17px;">Accessibility</p>        
+      </div>
+    </div>
+  </div>
+
+  <div class="search-and-filter" style="display: flex; justify-content: space-evenly; margin-top: 30px; margin-bottom: 30px;">
+    <div class="search-container" style="display: flex; gap: 10px;">
+      <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+        <ion-icon name="search-outline"></ion-icon>
+      </p>
+      <ion-input 
+        placeholder="Search...">
+      </ion-input>
+    </div>
+  </div>
+
+  <div class="inputs-section">
+    <div class="input-card">
+      <ion-select
+        label="Text Size"
+        label-placement="floating"
+        interface="alert"
+        placeholder="Select text size"
+        [(ngModel)]="textSize">
+        <ion-select-option value="Small">Small</ion-select-option>
+        <ion-select-option value="Medium">Medium</ion-select-option>
+        <ion-select-option value="Large">Large</ion-select-option>
+        <ion-select-option value="Extra Large">Extra Large</ion-select-option>
+      </ion-select>
+    </div>
+  </div>
+  
+  <ion-list>
+    <ion-item>
+      <ion-label>
+        <h3>Vibration Feedback</h3>
+        <p>Get a small vibration when tapping buttons.</p>
+      </ion-label>
+      <ion-toggle slot="end" [(ngModel)]="vibrationFeedback"></ion-toggle>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <h3>Sound Alerts</h3>
+        <p>Turn notification sounds on or off</p>
+      </ion-label>
+      <ion-toggle slot="end" [(ngModel)]="soundAlerts"></ion-toggle>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <h3>Vibration Alerts</h3>
+        <p>Enable or disable vibrations for messages, events</p>
+      </ion-label>
+      <ion-toggle slot="end" [(ngModel)]="vibrationAlerts"></ion-toggle>
+    </ion-item>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,90 @@
+.custom-btn{
+    --background: #008C64;
+    --border-radius: 30px;
+    height:60px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.header{
+    background-image: linear-gradient(
+        rgba(255, 255, 255, 0.5),
+        rgba(255, 255, 255, 0.5)
+      ),
+      url('../../../../assets/banner-image.png'); 
+    background-size: 120%;
+    background-position: center; 
+    background-repeat: no-repeat;
+    height: 250px; 
+    width: 100%; 
+    display: flex; 
+    align-items: center;
+    justify-content: space-between;
+    color: #fff; 
+}
+
+.main-container{
+    border: 1px solid rgb(238, 238, 238);
+    width: 100%;
+    padding:5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+    background-color: white;
+    border-radius: 20px;
+}
+
+.invite-card{
+    border: 1px solid rgb(238, 238, 238);
+    width: 90%;
+    padding:5px;
+    height: auto;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+    background-color: white;
+    border-radius: 20px;
+    position: relative;
+    bottom:50px;
+}
+
+.other-custom-btn{
+    --background: #fff;
+    color: #B9ED59;
+    --border-radius: 10px;
+    height:40px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 10px;
+    width: 100px;
+}
+
+.custom-btn-2{
+    --background: #fff;
+    --border-radius: 30px;
+    color: #B9ED59;
+    height:60px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.input-card{
+    border-radius: 25px;
+    border: 1px solid grey;
+    height: 70px;
+    width: 100%;
+    padding: 10px;
+    width:100%;
+}
+
+.image-card{
+    border: 1px solid rgb(238, 238, 238);
+    width: 100%;
+    padding:5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+    background-color: white;
+    border-radius: 20px;
+    height:160px;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}

@@ -1,0 +1,82 @@
+<ion-content>
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px; position: relative; bottom:65px;left: 15px;">
+        <img (click)="navigate('/events')" src="../../../../assets/new_back_button.svg" style="position: relative; top:25px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:24px; position: relative; top:10px;">Events</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container" style="position: relative; bottom:15px; height: auto">
+    <div style="display: flex; justify-content: center; align-items: center;">
+      <div class="invite-card">
+        <p style="color:#000; font-size: 16px; font-weight: bold;">🎉🎂 Birthday Celebration 🎂🎉</p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/too_small_location_icon.svg">White House
+        </p>
+        <p style="color:grey;font-size: 14px;">
+          <img src="../../../../assets/too_small_green_cake.svg">20 July 2025
+        </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/too_small_green_clock_icon.svg"> 2:00 PM
+        </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/too_small_attendees_icon.svg"> Attendees
+        </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/too_small_responses_icon.svg"> 15 responses
+        </p>
+
+       
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <ion-button class="other-custom-btn" style="--background: #008C64; color:#fff;" (click)="navigate('/edit-event')">Edit</ion-button>
+          <ion-button class="other-custom-btn postpone-btn" (click)="navigate('/postpone-event')">Postpone</ion-button>
+          <ion-button class="other-custom-btn cancel-btn" (click)="navigate('/cancel-event')">Cancel</ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="letter" style="padding-left: 25px;">
+    <p class="name">Details</p>
+    <p class="section-title">Dear Friends and Family,</p>
+
+    <p class="bio-text">
+      We’re excited to invite you to a joyous Birthday Celebration! 🎉 Let’s come together 
+      to celebrate with laughter, music, and memories at the White House. 
+    </p>
+
+    <p class="name">What to bring:</p>
+    <p class="bio-text">
+      Bring your best energy and party spirit! If you would like to bring anything special 
+      to share, feel free to contribute to the party vibes!
+    </p>
+
+    <p class="name">RSVP:</p>
+    <p class="bio-text">
+      Kindly confirm your attendance by 10 July. Let’s make this celebration unforgettable!
+      We look forward to seeing everyone there!
+    </p>
+
+    <hr>
+
+    <p class="name">Organizers</p>
+    <p class="bio-text">
+      [Your Name] and Family
+    </p>
+  </div>
+
+  <div class="action-btn-container" style="position: relative; top:10px; display: flex; gap:15px; margin-bottom:100px;">
+    <ion-grid>
+      <ion-row>
+        <ion-col style="text-align: start;">
+          <ion-button class="custom-btn" (click)="navigate('/add-memory')">Add Memory</ion-button>
+        </ion-col>
+        <ion-col style="text-align:end">
+          <ion-button expand="block" class="custom-btn-2" (click)="invite()">Share</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

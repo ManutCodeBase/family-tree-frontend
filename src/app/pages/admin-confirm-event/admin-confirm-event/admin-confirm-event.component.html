@@ -1,0 +1,61 @@
+<ion-content class="ion-padding">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/admin-events')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Confirm Event</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="title" style="display: flex; justify-content: space-between; margin-left:10px; margin-top: 10px;">
+    <p style="color: #455A64; font-weight: bold; font-size: 22px;">Event Information</p>
+    <p style="color:#008C64; margin-top: 20px;" (click)="navigate('/edit-event')">Edit Event</p>
+  </div>
+
+  <p style="color:grey; font-size:14px; margin-left: 10px;">Event Name</p>
+  <p style="color:#000;font-size: 16;font-weight:bold; position: relative; bottom:10px; margin-left: 10px;">Ngobeni Family Picnic Invitation</p>
+
+  <p style="color:grey; font-size:14px; margin-left: 10px;">Venue</p>
+  <p style="color:#000;font-size: 16;font-weight:bold; position: relative; bottom:10px; margin-left: 10px;">Botanical Garden</p>
+
+  <p style="color:grey; font-size:14px; margin-left: 10px;">Date</p>
+  <p style="color:#000;font-size: 16;font-weight:bold; position: relative; bottom:10px; margin-left: 10px;">18 August 2025</p>
+
+  <p style="color:grey; font-size:14px; margin-left: 10px;">Time</p>
+  <p style="color:#000;font-size: 16;font-weight:bold; position: relative; bottom:10px; margin-left: 10px;">13:00</p>
+
+  <p style="color:grey; font-size:14px; margin-left: 10px;">Letter of Invitation</p>
+  <p style="color:#000;font-size: 16;font-weight:300; position: relative; bottom:10px; line-height: 1.8; margin-left: 10px;">
+    Dear Family,
+  </p>
+
+  <p style="color:#000;font-size: 16;font-weight:300; position: relative; bottom:10px; line-height: 1.8; margin-left: 10px;">
+    Bring your favorite snacks, a blanket, and good vibes. Let’s relax, eat, and enjoy the great outdoors together!
+  </p>
+
+  <p style="color:#000;font-size: 16;font-weight:300; position: relative; bottom:10px; line-height: 1.8; margin-left: 10px;">
+    We can’t wait to see you there! 🧺✨
+  </p>
+
+  <p style="color:grey; font-size:14px; margin-left: 10px;line-height: 1.8;">Attendees</p>
+  <p style="color:#000;font-size: 16;font-weight:300; position: relative; bottom:10px; line-height: 1.8; margin-left: 10px;">
+    Marium Ramodike, Linda Ramodike, Boitumelo Ramodike, Grace Manzini, Peter Ramodike
+  </p>
+
+  <div class="list" style="margin-left: 10px; width: 331.57px; height: 61.12px;">
+    <ion-select label="List of contributors" label-placement="floating" style="position: relative; bottom: 10px;">
+      <ion-select-option value="member1">Omolemo</ion-select-option>
+    </ion-select>
+  </div>
+
+  <div class="list" style="position: relative; top:15px; margin-left: 10px; width: 331.57px; height: 61.12px;">
+    <ion-select label="List of Pledges" label-placement="floating" style="position: relative; bottom: 10px;">
+      <ion-select-option value="member1">Pledge</ion-select-option>
+    </ion-select>
+  </div>
+
+  <div class="action-btn-container" style="position: relative; top:70px; margin-bottom:150px; margin-left:10px;width: 331.57px;height: 61.12px;">
+    <ion-button expand="block" class="custom-btn" (click)="confirm()">Confirm</ion-button>
+  </div>
+</ion-content>

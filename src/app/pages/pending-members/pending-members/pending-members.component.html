@@ -1,0 +1,69 @@
+<ion-content class="ion-padding" style="padding-top: 40px;">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/researcher-home')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Pending Members</p>
+      </div>
+      <div style="position: relative; top:10px;" (click)="navigate('/researcher-profile')">
+        <ion-buttons slot="end" style="position: relative; bottom:20px;" (click)="navigate('/researcher-Notifications')">
+          <p style="font-size: 30px;"><ion-icon name="notifications-outline"></ion-icon></p>
+        </ion-buttons>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container" style="position:relative; bottom:10px;">
+    <div class="search-and-filter" style="display: flex; justify-content: space-evenly;">
+      <div class="search-container" style="display: flex; gap: 10px;">
+        <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+          <ion-icon name="search-outline"></ion-icon>
+        </p>
+        <ion-input 
+          placeholder="Search..." 
+          [(ngModel)]="searchTerm" 
+          (ionInput)="filterMembers()">
+        </ion-input>
+      </div>      
+      <div class="filter-container">
+        <img src="../../assets/filter.png" (click)="navigate('/researcher-filter')">
+      </div>
+    </div>
+  </div>
+
+  <div class="family-member-list" style="position: relative; top:10px;">
+    <div *ngFor="let member of filteredMembers" class="family-card"
+         style="display: flex; justify-content: space-between; margin-top:20px;"
+         (click)="navigate('/edit-family-member')">
+      <div style="display: flex; gap:15px;">
+        <div style="position: relative; top:3px;">
+          <img [src]="member.image">
+        </div>
+        <div style="position:relative; bottom:5px;">
+          <p style="color:#000; font-size: 13px; font-weight: bold; line-height: 1px;">{{ member.name }}</p>
+          <p style="color:grey; font-size:10px; line-height:1px;">
+            <img src="../../../../assets/too_small_green_cake.svg"> {{ member.dob }}
+          </p>
+          <p style="color:grey; font-size:10px; line-height:1px;">
+            <img src="../../../../assets/too_small_location_icon.svg"> {{ member.location }}
+          </p>
+        </div>
+      </div>
+      <div class="action-btn-container" style="margin-top:10px;">
+        <ion-button class="custom-btn-2" style="--width:90px; --height:40px;" 
+                    (click)="navigate(member.name)">
+          Review
+        </ion-button>
+      </div> 
+    </div>
+  </div>
+
+  <div class="action-btn-container" style="position: relative; top:110px; margin-bottom:190px;">
+    <ion-button expand="block" 
+    class="custom-btn-1" 
+    (click)="navigate('/researcher-add-family-member')">
+    Add Member
+  </ion-button>
+  </div>
+
+</ion-content>

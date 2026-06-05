@@ -1,0 +1,105 @@
+<ion-content class="ion-padding" style="margin-top:20px;">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px; align-items: center;">
+        <img (click)="navigate('/researcher-home')" src="../../../../assets/new_back_button.svg" 
+        style="width: 40px; height:40px; cursor: pointer;">
+        <p style="color:#000; font-weight: bold; font-size:18px;">Notifications</p>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div class="main-container" style="margin-top: 40px;">
+    <div class="tabs-container" style="display: flex; overflow-x: auto; white-space: nowrap; gap: 10px; padding-bottom: 10px;">
+      <div class="tab" [class.active]="activeTab === 'documents'" (click)="selectTab('documents')" style="flex-shrink: 0;">
+        Documents <span class="badge">99+</span>
+      </div>
+      <div class="tab" [class.active]="activeTab === 'requests'" (click)="selectTab('requests')" style="flex-shrink: 0;">
+        Requests <span class="badge">2</span>
+      </div>
+      <div class="tab" [class.active]="activeTab === 'invitations'" (click)="selectTab('invitations')" style="flex-shrink: 0;">
+        Invitations <span class="badge">2</span>
+      </div>
+    </div>
+  
+    <div class="space-between" style="display:flex; justify-content: space-between; margin-bottom: 15px;">
+      <div style="display:flex; gap:10px;">
+        <p style="color:#000;">Notifications</p>
+        <ion-select aria-label="Filter" value="all" style="position:relative; top:5px;">
+          <ion-select-option value="all">All</ion-select-option>
+        </ion-select>
+      </div>
+      <div style="position: relative; top:17px;">
+        <ion-checkbox>Mark all as read</ion-checkbox>
+      </div>
+    </div>
+
+    
+    <div *ngIf="activeTab === 'documents'">
+      <div *ngFor="let doc of documents" class="notification-card" 
+           style="display: flex; gap: 10px; align-items: flex-start; margin-top: 15px;">
+        
+        <img [src]="doc.image" class="request-image" 
+             style="width: 69px; height: 64px; border-radius: 14px;">
+        
+        <div style="flex: 1;">
+          <p class="request-text">
+            {{ doc.name }} from the {{ doc.family }} Family has uploaded 
+            <span *ngIf="doc.uploadedDocs === 1">a document</span>
+            <span *ngIf="doc.uploadedDocs > 1">{{ doc.uploadedDocs }} documents</span>
+          </p>
+        </div>
+        
+        <p class="request-time">{{ doc.time }}</p>
+      </div>
+    </div>
+
+   
+    <div *ngIf="activeTab === 'requests'">
+      <div *ngFor="let request of requests" class="notification-card" 
+           style="display: flex; gap: 10px; align-items: flex-start; margin-top: 15px; position: relative;">
+        
+        <img [src]="request.image" class="request-image" 
+             style="width: 69px; height: 64px; border-radius: 14px;">
+        
+        <div style="flex: 1;">
+          <p class="request-text">
+            {{ request.name }} {{ request.action }}
+          </p>
+        </div>
+        
+        <div style="display: flex; gap: 10px; position: absolute; bottom:0px;left:80px">
+          <ion-button class="custom-btn-4" (click)="approveRequest()">Approve</ion-button>
+          <ion-button class="custom-btn-5" (click)="declineRequest()">Decline</ion-button>
+        </div>
+        
+        <p class="request-time">{{ request.time }}</p>
+      </div>
+    </div>
+    
+    <!-- Invitations -->
+    <div *ngIf="activeTab === 'invitations'">
+      <div *ngFor="let invite of invitations" class="notification-card" 
+           style="display: flex; gap: 10px; align-items: flex-start; margin-top: 15px;">
+        
+        <img [src]="invite.image" class="request-image" 
+             style="width: 69px; height: 64px; border-radius: 14px;">
+        
+        <div style="flex: 1;">
+          <p class="request-text">
+            {{ invite.name }} {{ invite.message }}
+          </p>
+          <p 
+            style="color:#008C64; font-style: italic; font-weight: 100; font-size: 10px; display: flex; align-items: center; cursor: pointer;" 
+            (click)="navigate('/research-projects')">
+            Select to connect
+            <img src="../../../../assets/icon/connect-icon.svg" style="width: 16px; height: 16px; margin-left: 5px;" />
+          </p>
+        </div>
+    
+        <p class="request-time">{{ invite.time }}</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

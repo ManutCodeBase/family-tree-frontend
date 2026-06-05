@@ -1,0 +1,17 @@
+<ion-content class="ion-padding">
+ 
+  <div class="center">
+    <div class="tick-image-container">
+      <img src="../../../../assets/question-mark-icon.png">
+    </div>
+    <h1 style="color:grey; font-size: 35px; font-weight: bold;">Delete?</h1>
+    <p style="color:rgb(223, 101, 1); font-size:15px;">WARNING!! this document(s) will be deleted permanently.</p>
+    <p style="color:#000; font-size: 22px; line-height:25px;">Are you sure you want to delete this document?</p>
+  </div>
+
+  <div class="action-btn-container" style="display:flex; gap:10px;">
+    <ion-button block="expand" class="confirm-button" (click)="dismiss()">Cancel</ion-button>
+    <ion-button block="expand" class="custom-btn-2" (click)="deleteDoc()">Delete</ion-button>
+  </div>
+
+</ion-content>

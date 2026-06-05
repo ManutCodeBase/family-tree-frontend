@@ -1,0 +1,95 @@
+<ion-content keyboardResize="true" [scrollY]="true" fullscreen>
+  <div class="welcome-section">
+    <h1 class="welcome-heading">
+      Welcome to <br>Family Tree
+    </h1>
+    <h2 class="subheading">
+      Connecting Generations,<br> One Memory at a Time
+    </h2>
+
+    <img src="assets/image1.svg" alt="Background Image 1" class="welcome-image image1">
+
+    <svg class="image2" viewBox="0 0 239 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle opacity="0.8" cx="-7" cy="94" r="246" fill="#008C64"/>
+    </svg>
+  </div>
+
+  <!-- Login Form -->
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+    <div class="input-container">
+      <p class="login-text" style="font-size:22px; font-weight: bold; color:#03314B; margin-left: 10px;">Login</p>
+      
+      <!-- Email Input -->
+      <div class="input-card">
+        <div class="input" style="display: flex; gap:10px; align-items: center; justify-content: start; padding: 10px;">
+          <ion-icon name="mail-outline" style="color:#008C64; font-size:20px;"></ion-icon>
+          <ion-input
+            formControlName="email"
+            placeholder="Email"
+            type="email"
+            required
+            style="flex: 1;">
+          </ion-input>
+        </div>
+
+        <!-- Validation Message for Email -->
+        <div *ngIf="loginForm.get('email')?.invalid && (loginForm.get('email')?.dirty || loginForm.get('email')?.touched)"
+             style="color: red; font-size: 12px; padding-left: 15px;">
+          <span *ngIf="loginForm.get('email')?.errors?.['required']">Email is required.</span>
+          <span *ngIf="loginForm.get('email')?.errors?.['email']">Please enter a valid email.</span>
+        </div>
+      </div>
+
+      <!-- Password Input -->
+      <div class="input-card" style="margin-top: 20px;">
+        <div class="input" style="display: flex; gap:10px; align-items: center; justify-content: start; padding: 10px;">
+            <ion-icon name="lock-closed-outline" style="color:#008C64; font-size:20px;"></ion-icon>
+            <ion-input
+                formControlName="password"
+                placeholder="Password"
+                [type]="passwordVisible ? 'text' : 'password'"
+                required
+                keyboard-attach
+                style="flex: 1;">
+            </ion-input>
+            <ion-icon 
+                [name]="passwordVisible ? 'eye-outline' : 'eye-off-outline'" 
+                style="cursor: pointer; font-size: 20px;" 
+                (click)="togglePassword()">
+            </ion-icon>
+        </div>
+
+        <!-- Validation Message for Password -->
+        <div *ngIf="loginForm.get('password')?.invalid && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)"
+             style="color: red; font-size: 12px; padding-left: 15px;">
+          <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required.</span>
+          <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="options" style="display: flex; justify-content: space-between; margin-top: 70px;">
+      <p style="color:#008C64; font-weight:bold; font-size: 14px; margin:10px;" (click)="navigate('/create-profile')">New Here?</p>
+      <p style="color:#008C64; font-weight:bold; font-size: 14px; margin: 10px;" (click)="navigate('/forgot-password')">Forgot Password?</p>
+    </div>
+    
+    <div class="action-btn-container" style="padding: 10px;">
+      <ion-button class="custom-btn" expand="block" type="submit" [disabled]="loginForm.invalid">
+        Login
+      </ion-button>
+    </div>
+  </form>
+
+  <div class="divider">
+    <span class="line"></span>
+    <span class="text">Or</span>
+    <span class="line"></span>
+  </div>
+
+  <div class="action-btn-container" style="padding: 10px;">
+    <div class="google-btn" style="display: flex; align-items: center; justify-content: center; text-align: center; gap:10px">
+      <img src="assets/icon/google-icon.svg" alt="Google Icon">
+      <p style="color:#64748B;"> Google</p>
+    </div>
+  </div>
+</ion-content>

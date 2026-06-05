@@ -1,0 +1,63 @@
+<ion-content class="backgroun-to-black">
+  <div class="header" style="margin-top:15px;">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between; padding: 10px;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img src="../../../assets/status-owner.jpg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#fff; font-weight: bold; font-size:14px; position: relative; top:10px;">22 minutes ago, <br>
+          Pretoris, Gauteng
+        </p>
+      </div>
+      <div style="padding: 10px;">
+        <div style="position: relative; left:45px;bottom:10px;" (click)="navigate('/researcher-view-memory')">
+          <p style="color:#fff; font-size:22px;">X</p>
+        </div>
+        <div style="display: flex; gap:4px; position:relative; bottom:40px;">
+          <p style="color:#fff;"><ion-icon name="volume-mute-outline"></ion-icon></p>
+          <p style="color:#fff;"><ion-icon name="pause-outline"></ion-icon></p>
+          <p style="color:#fff;"><ion-icon name="menu-outline"></ion-icon></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="imgage-container">
+    <img src="../../../assets/status-view-image.jpg">
+  </div>
+
+  <div class="comment-container" 
+  style="display: flex; gap:15px; padding:10px; width:100%; margin-bottom:40px">
+    <div>
+      <img src="../../../assets/image---dp.jpg">
+    </div>
+    <div>
+      <div class="comment" style="display: flex; justify-content: space-between; width:290px;">
+       <div style="position:relative; bottom:15px;">
+        <p style="color: #B9ED59;">Nomsa_k</p>
+        <p style="font-size: 13px; font-weight:bold; position:relative; bottom:15px; color:#fff;">
+          Zaneleand lerato are growing up so fast!</p>
+       </div>
+        <div>
+          <p style="color: grey; font-weight: 100; font-size: 8px; color:#fff;">Aug 19, 2025</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-container" style="margin-bottom:40px;">
+    <div class="input-comment" style="display: flex; justify-content: center; align-items: center; text-align: center; padding-right:10%;">
+      <div style="position: relative; bottom: 10px;">
+        <ion-input placeholder="Add a comment"></ion-input>
+      </div>
+      <div class="like-comment" (click)="onLike()" style="margin-left:auto;">
+        <img src="../../../assets/like-icon.jpg">
+      </div>
+    </div>
+    <div class="floating-hearts-container">
+      <div *ngFor="let heart of hearts"
+        class="floating-heart" [style.left]="heart.left + 'px'" [style.animationDelay]="heart.delay + 'ms'">
+        <p style="color:red"><ion-icon name="heart"></ion-icon></p>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

@@ -1,0 +1,100 @@
+<ion-content class="ion-padding" style="margin-top:20px;">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px; align-items: center;">
+        <img (click)="navigate('/admin-home')" src="../../../../assets/new_back_button.svg" 
+             style="width: 40px; height: 40px; cursor: pointer;">
+        <p style="color:#000; font-weight: bold; font-size:18px;">Notifications</p>
+      </div>
+    </div>
+  </div>
+
+
+    
+    <div class="space-between" style="display:flex; justify-content: space-between; margin-bottom: 15px;">
+      <div style="display:flex; gap:10px;">
+        <p style="color:#000;">Notifications</p>
+        <ion-select aria-label="Filter" value="all" style="position:relative; top:5px;">
+          <ion-select-option value="all">All</ion-select-option>
+        </ion-select>
+      </div>
+      <div style="position: relative; top:17px;">
+        <ion-checkbox>Mark all as read</ion-checkbox>
+      </div>
+    </div>
+    
+  <div class="main-container" style="margin-top: 40px;">
+  
+    <div class="tabs-container">
+      <div class="tab" [class.active]="activeTab === 'events'" (click)="selectTab('events')">
+        Events <span class="badge">5</span>
+      </div>
+      <div class="tab" [class.active]="activeTab === 'memories'" (click)="selectTab('memories')">
+        Memories <span class="badge">3</span>
+      </div>
+      <div class="tab" [class.active]="activeTab === 'requests'" (click)="selectTab('requests')">
+        Requests <span class="badge">2</span>
+      </div>
+    </div>
+
+    
+    <div *ngIf="activeTab === 'events'">
+      <div *ngFor="let event of events" class="notification-card" 
+           style="display: flex; gap: 10px; align-items: flex-start; margin-top: 15px;">
+        
+        <img [src]="event.image" class="request-image" 
+             style="width: 69px; height: 64px; border-radius: 14px;">
+        
+        <div style="flex: 1;">
+          <p class="request-text">
+            {{ event.description }}
+          </p>
+        </div>
+        
+        <p class="request-time" style="font-size: 10px; color: #000; font-weight: bold;">
+          {{ event.time }}
+        </p>
+      </div>
+    </div>
+
+    
+    <div *ngIf="activeTab === 'memories'">
+      <div *ngFor="let memory of memories" class="notification-card" 
+           style="display: flex; gap: 10px; align-items: flex-start; margin-top: 15px;">
+        
+        <img [src]="memory.image" class="request-image" 
+             style="width: 69px; height: 64px; border-radius: 14px;">
+        
+        <div style="flex: 1;">
+          <p class="request-text">
+            {{ memory.description }}
+          </p>
+        </div>
+        
+        <p class="request-time" style="font-size: 10px; color: #000; font-weight: bold;">
+          {{ memory.time }}
+        </p>
+      </div>
+    </div>
+
+   
+    <div *ngIf="activeTab === 'requests'">
+      <div *ngFor="let request of requests" class="notification-card"
+           style="display: flex; gap: 10px; align-items: flex-start; margin-top: 15px;">
+        
+        <img [src]="request.image" class="request-image" 
+             style="width: 69px; height: 64px; border-radius: 14px;">
+        
+        <div style="flex: 1;">
+          <p class="request-text">
+            {{ request.name }}
+          </p>
+        </div>
+        <p style="color:#008C64; font-style: italic; font-weight: 100; font-size: 10px; position: absolute; bottom:5x;left:100px;margin-top:70px"
+                (click)="navigate('/admin-view-request')"
+              >View Request</p>
+      </div>
+      
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,45 @@
+<ion-content class="ion-padding">
+  <div class="header" style="position:relative; top:20px;">
+    <div class="align-horizontal" style="display: flex; align-items: space-between; justify-content: space-between;">
+      <div style="display: flex; align-items: space-between; justify-content: space-between;">
+        <div style="display: flex; gap:20px;">
+          <img src="../../../../assets/new_back_button.svg" style="width:40px; height:40px;" (click)="navigate('/view-doc')">
+          <p style="color:#000; font-size: 20px; font-weight: bold; position: relative; bottom: 10px;"> 
+            Recycling Bin
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-documents" style="margin-top:15px">
+
+    <ion-grid>
+      <ion-row *ngFor="let i of [0, 1, 2]; let rowIndex = index">
+        <ion-col *ngFor="let j of [0, 1]; let colIndex = index">
+          <div 
+            class="card-doc" 
+            [class.selected]="isSelected(rowIndex * 2 + colIndex)" 
+            (click)="toggleSelection(rowIndex * 2 + colIndex)">
+            <img src="../../../../assets/document-img.png">
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+    
+  </div>
+
+  <div class="action-btn-container" style="display:flex; gap:15px; margin-top:15px;">
+    <ion-grid>
+      <ion-row>
+        <ion-col>
+          <ion-button expand="block" class="custom-btn" (click)="restoreDocument()">Restore</ion-button>
+        </ion-col>
+        <ion-col>
+          <ion-button expand="block" class="custom-btn-2" (click)="deleteDoc()">Delete</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+</ion-content>

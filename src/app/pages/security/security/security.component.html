@@ -1,0 +1,66 @@
+<ion-content class="ion-padding" style="margin-top:20px; display: flex; flex-direction: column; height: 100%;" fullscreen="true">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img src="../../../../assets/new_back_button.svg" (click)="navigate('/settings')" 
+             style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Security</p>        
+      </div>
+    </div>
+  </div>
+
+  <div class="security-settings" style="margin-top: 40px; flex-grow: 1; overflow-y: auto;">
+
+    <div class="section-header">CONTACT INFORMATION</div>
+
+  <!-- E-Mail Card -->
+<div class="info-card">
+  <div class="label-row">
+    <div class="label-title">E-Mail</div>
+    <button class="edit-btn" (click)="editField('email')">Edit</button>
+  </div>
+  <ion-input
+    type="email"
+    class="info-text"
+    [(ngModel)]="email"
+    [disabled]="!isEditingEmail"
+    placeholder="Enter your email"
+  ></ion-input>
+</div>
+
+<!-- Phone Number Card -->
+<div class="info-card">
+  <div class="label-row">
+    <div class="label-title">Phone Number</div>
+    <button class="edit-btn" (click)="editField('phone')">Edit</button>
+  </div>
+  <ion-input
+    type="tel"
+    class="info-text"
+    [(ngModel)]="phoneNumber"
+    [disabled]="!isEditingPhoneNumber"
+    placeholder="Enter your phone number"
+  ></ion-input>
+</div>
+
+    <div class="section-header">ACTIVITY</div>
+  
+    <ion-item button lines="none" class="action-item" (click)="logOut()">
+      <ion-icon name="exit-outline" slot="start"></ion-icon>
+      <ion-label>Log Out from All Devices</ion-label>
+    </ion-item>
+  
+    <ion-item button lines="none" class="action-item" (click)="changePassword()">
+      <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+      <ion-label>Change Password</ion-label>
+    </ion-item>
+  
+    <ion-item button lines="none" class="action-item delete" (click)="deleteAccount()">
+      <ion-icon name="trash-outline" slot="start"></ion-icon>
+      <ion-label>Delete My Account</ion-label>
+    </ion-item>
+    
+  </div>
+
+
+</ion-content>

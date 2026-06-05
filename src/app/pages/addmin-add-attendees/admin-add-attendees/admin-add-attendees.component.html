@@ -1,0 +1,76 @@
+<ion-content class="ion-padding">
+
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/add-event')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Add Attendees</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container" style="margin-top: 40px;">
+
+    <div class="page-title">
+      <p style="color:grey; font-size:14px; text-decoration: underline;">Select members you want to invite to the invite.</p>
+    </div>
+
+    <div class="search-and-filter" style="display: flex; justify-content: space-evenly; position: relative; top: 35px;">
+      <div class="search-container" style="display: flex; gap: 10px;">
+        <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+          <ion-icon name="search-outline"></ion-icon>
+        </p>
+        <ion-input placeholder="Search..." [(ngModel)]="searchTerm"></ion-input>
+      </div>
+      <div class="filter-container">
+        <img src="../../assets/filter.png">
+      </div>
+    </div>
+
+    <div class="filter-all-members" style="display: flex; justify-content: space-between; position: relative; top: 65px;">
+
+     <div>
+      <ion-checkbox labelPlacement="end" (ionChange)="toggleSelectAll()">Select All</ion-checkbox>
+     </div>
+
+     <div style="position: relative; bottom:10px;"> 
+
+      <ion-select aria-label="Favorite Fruit" value="apple">
+        <ion-select-option value="apple">Generations</ion-select-option>
+      </ion-select>
+
+    </div>
+
+    </div>
+
+    <div class="members" style="position: relative; top: 75px;">
+      <div *ngFor="let member of filteredMembers; let i = index" class="member-card" style="display: flex; justify-content: space-between;  
+          margin-top: 25px;">
+        <div style="display:flex; gap:15px;">
+          <div style="position: relative; top:10px;">
+            <img [src]="member.memberImage">
+          </div>
+          <div style="position: relative; bottom:1px;">
+            <p style="color:#000; font-weight: bold; font-size: 15px;">{{ member.memberName }}</p>
+            <p style="color:grey; font-size: 12px; line-height: 1px;">
+              <img src="../../../../assets/too_small_green_cake.svg"> {{ member.age }} Years
+            </p>
+            <p style="color:grey; font-size: 12px; line-height:1px;">
+              <img src="../../../../assets/too_small_location_icon.svg"> {{ member.place }}
+            </p>
+          </div>
+          <div style="position: relative; left: 55px;">
+            <ion-checkbox [(ngModel)]="member.selected"></ion-checkbox>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+
+  </div>
+
+  <div class="action-btn-container" style="position: relative; top:90px; margin-bottom:120px;">
+    <ion-button expand="block" class="custom-btn" (click)="navigate('/admin-confirm-event')">Done</ion-button>
+  </div>
+
+</ion-content>

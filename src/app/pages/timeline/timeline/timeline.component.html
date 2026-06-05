@@ -1,0 +1,56 @@
+<ion-content class="ion-padding">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/home')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Timeline</p>
+      </div>
+      <div style="position: relative; top:10px;" (click)="navigate('/profile')">
+        <img src="../.././../../assets/new_profile_img.svg">
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="search-and-filter" style="display: flex; justify-content: space-evenly; position: relative; top: 35px;">
+      <div class="search-container" style="display: flex; gap: 10px;">
+        <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+          <ion-icon name="search-outline"></ion-icon>
+        </p>
+        <ion-input placeholder="Search..." 
+        [(ngModel)]="searchTerm"
+         (ionInput)="filterEvents()">
+        </ion-input>
+      </div>
+      <div class="filter-container">
+        <img src="../../assets/filter.png">
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline-container" style="margin-top:80px;">
+
+    <div class="timeline">
+      <div class="timeline-item" (click)="navigate('/view-memory')">
+          <h3>Jermain's Graduation <span style="color: green;"> <br> (Now)</span></h3>
+      </div>
+      <div class="timeline-item">
+          <h3>Michelangelo’s Funeral <span> <br> (2 hours ago)</span></h3>
+      </div>
+      <div class="timeline-item">
+          <h3>Family Meeting <span> <br> (6 Days Ago)</span></h3>
+      </div>
+      <div class="timeline-item">
+          <h3>Joe’s <span class="highlight">Leaving Party</span> <span>(4 Weeks Ago)</span></h3>
+      </div>
+      <div class="timeline-item">
+          <h3>Angela’s Birthday <span> <br> (6 Weeks Ago)</span></h3>
+      </div>
+      <div class="timeline-item">
+          <h3>Mbal & Max Wedding <span> <br> (8 Months Ago)</span></h3>
+      </div>
+  </div>
+     
+  </div>
+
+</ion-content>

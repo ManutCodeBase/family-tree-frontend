@@ -1,0 +1,200 @@
+<ion-content class="ion-padding">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px;">
+      <div class="back-button">
+        <img (click)="navigate('/settings')" src="../../../../assets/new_back_button.svg" 
+        style="position: relative; top:17px;">
+      </div>
+      <h1 class="title" style="color:#2C2C2C; font-weight: bold;">Edit Profile</h1>
+    </div>
+  </div>
+
+  <div class="image-container" style="display: flex; text-align: center; align-items: 
+              center; justify-content: center; position: relative; top:30px;">
+    <div class="img" (click)="presentActionSheet()">
+      <img [src]="selectedImage ? selectedImage : '../../../../assets/big_avatar_green.svg'" style="height:150px; width: 150px;">
+    </div>
+  </div>
+  
+
+  <input type="file" id="fileInput" (change)="uploadImage($event)" style="display: none;" accept="image/*">
+
+  <div class="inputs-container" style="position: relative; top:60px;">
+
+   <div class="user-input">
+   <p style="position: relative; top: 5px; color:#000;">Last Name</p>
+    <div class="input-card">
+      <ion-input style="position: relative; bottom:5px;" placeholder="Vuyo"></ion-input>
+    </div>
+   </div>
+
+   <div class="user-input">
+    <p style="position: relative; top: 5px; color:#000;">First Name</p>
+     <div class="input-card">
+       <ion-input style="position: relative; bottom:5px;" placeholder="Mthembu"></ion-input>
+     </div>
+    </div>
+
+    <div class="user-input">
+      <p style="position: relative; top: 5px; color:#000;">ID Number</p>
+       <div class="input-card">
+         <ion-input style="position: relative; bottom:5px;" placeholder="00063564563456"></ion-input>
+       </div>
+      </div>
+
+   <div class="user-input">
+    <p style="position: relative; top: 5px; color:#000;">Phone Number</p>
+     <div class="input-card">
+       <ion-input style="position: relative; bottom:5px;" placeholder="+27 71 276 7348"></ion-input>
+     </div>
+   </div>
+
+   <div class="user-input">
+    <p style="position: relative; top: 5px; color:#000;">Date of birth</p>
+    <div class="input-card" style="display: flex; justify-content:space-between;">
+      <p style="color:grey; font-size:14px; position: relative; bottom:1px;">
+        {{ selectedDate || 'Select a date' }}
+      </p>
+      <p (click)="openDatePicker()"><img src="../../../../assets/too_small_green_calendar.svg" style="width:17px; height:17px;"></p>
+    </div>
+  </div>
+
+    <div class="user-input">
+      <p style="position: relative; top: 5px; color:#000;">Email</p>
+       <div class="input-card">
+         <ion-input style="position: relative; bottom:5px;" placeholder="vuyo88@gmail.com"></ion-input>
+       </div>
+    </div>
+
+    <div class="user-input" style="height: 190px; margin-bottom: 90px;">
+      <p style="position: relative; top: 5px; color:#000;">Residential Address</p>
+      <div class="input-card" style="height: 190px;">
+        <ion-input  style="position: relative; bottom:5px;" placeholder="Physical Addess"></ion-input>
+        <ion-input  style="position: relative; bottom:5px;" placeholder="City"></ion-input>
+        <ion-select label="Province/State" label-placement="floating" style="position: relative; bottom: 7px;">
+          <ion-select-option value="gauteng">Gauteng</ion-select-option>
+          <ion-select-option value="eastern-cape">Eastern Cape</ion-select-option>
+          <ion-select-option value="free-state">Free State</ion-select-option>
+          <ion-select-option value="kwazulu-natal">Kwazulu-Natal</ion-select-option>
+          <ion-select-option value="limpopo">Limpopo</ion-select-option>
+          <ion-select-option value="north-west">North West</ion-select-option>
+          <ion-select-option value="northen-cape">Northen Cape</ion-select-option>
+          <ion-select-option value="western-cape">Western Cape</ion-select-option>
+        </ion-select>
+        <ion-input style="position: relative; bottom:15px;" placeholder="Postal Code"></ion-input>
+      </div>
+    </div>
+
+    <div class="user-input" style="position:relative; bottom:30px;">
+      <p style="position: relative; top: 5px; color:#000;">Country of origin</p>
+      <div class="input-card">
+        <ion-select label-placement="floating" style="position: relative; bottom: 7px;">
+          <ion-select-option value="south-africa">South Africa</ion-select-option>
+          <ion-select-option value="zimbabwe">Zimbabwe</ion-select-option>
+          <ion-select-option value="japan">Japan</ion-select-option>
+          <ion-select-option value="australia">Australia</ion-select-option>
+          <ion-select-option value="china">China</ion-select-option>
+          <ion-select-option value="swaziland">Swaziland</ion-select-option>
+        </ion-select>
+      </div>
+    </div>
+
+    <div class="user-input" style="position:relative; bottom:30px;">
+      <p style="position: relative; top: 5px; color:#000;">Country of Residence</p>
+      <div class="input-card">
+        <ion-select label-placement="floating" style="position: relative; bottom: 7px;">
+          <ion-select-option value="south-africa">South Africa</ion-select-option>
+          <ion-select-option value="zumbabwe">Zimbabwe</ion-select-option>
+          <ion-select-option value="japan">Japan</ion-select-option>
+          <ion-select-option value="australia">Australia</ion-select-option>
+          <ion-select-option value="china">China</ion-select-option>
+          <ion-select-option value="swaziland">Swaziland</ion-select-option>
+        </ion-select>
+      </div>
+    </div>
+    
+
+    <div class="more-user-detailss" style="position: relative; bottom:20px;">
+      <ion-grid>
+        <ion-row>
+          <ion-col>
+            <div class="input-card">
+              <ion-select aria-label="Gender" value="Gender" placeholder="Gender">
+                <ion-select-option value="male">Male</ion-select-option>
+                <ion-select-option value="female">Female</ion-select-option>
+              </ion-select>
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="input-card">
+              <ion-select aria-label="Race" value="Race" placeholder="Race">
+                <ion-select-option value="black">Black</ion-select-option>
+                <ion-select-option value="white">White</ion-select-option>
+              </ion-select>
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="input-card">
+              <ion-select aria-label="Race" value="Disability" placeholder="Disability">
+                <ion-select-option value="no">No</ion-select-option>
+                <ion-select-option value="yes">Yes</ion-select-option>
+              </ion-select>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <div class="user-input" style="position: relative; bottom:40px;">
+      <p style="position: relative; top: 5px; color:#000;">Marriage Status</p>
+       <div class="input-card">
+        <ion-select label-placement="floating" style="position: relative; bottom: 7px;">
+          <ion-select-option value="single">Single</ion-select-option>
+          <ion-select-option value="married">Married</ion-select-option>
+          <ion-select-option value="divorced">Divorced</ion-select-option>
+          <ion-select-option value="widowed">Widowed</ion-select-option>
+          <ion-select-option value="seperated">Seperated</ion-select-option>
+        </ion-select>
+       </div>
+    </div>
+
+    <div class="user-input" style="position: relative; bottom:40px;">
+      <p style="position: relative; top: 5px; color:#000;">Number of Children</p>
+      <div class="input-card">
+        <ion-input style="position: relative; bottom:5px;" placeholder="2"></ion-input>
+      </div>
+    </div>
+
+    <div class="user-input" style="position: relative; bottom:40px;">
+      <p style="position: relative; top: 5px; color:#000;">Education</p>
+       <div class="input-card">
+        <ion-select label-placement="floating" style="position: relative; bottom: 7px;">
+          <ion-select-option value="matric">Matric</ion-select-option>
+          <ion-select-option value="higher-certificate">Higher Certificate</ion-select-option>
+          <ion-select-option value="diploma">Diploma</ion-select-option>
+          <ion-select-option value="degree">Degree</ion-select-option>
+        </ion-select>
+       </div>
+    </div>
+
+    <div class="user-input" style="position: relative; bottom:40px;">
+      <p style="position: relative; top: 5px; color:#000;">Occupation</p>
+      <div class="input-card">
+        <ion-input style="position: relative; bottom:5px;" placeholder="Assistance Nurse"></ion-input>
+      </div>
+    </div>
+
+    <div class="user-input" style="position: relative; bottom:40px; height:160px;">
+      <p style="position: relative; top: 5px; color:#000;">Bio</p>
+      <div class="input-card" style="height:160px;">
+        <ion-textarea style="position: relative; bottom:5px;" placeholder="Write more information about yourself..."></ion-textarea>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="action-btn-container" style="position: relative; top:80px; margin-bottom: 130px;">
+    <ion-button expand="block" class="custom-btn" (click)="editProfile()">Done</ion-button>
+  </div>
+
+</ion-content>

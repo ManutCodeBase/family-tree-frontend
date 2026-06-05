@@ -1,0 +1,68 @@
+<ion-content class="ion-padding">
+
+  <div class="header" style="margin-bottom: 10px;">
+    <div class="back-button" style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+      <img (click)="navigate('/settings')" src="../../../../assets/new_back_button.svg"
+           style="width: 40px; height: 40px; cursor: pointer;">
+      <p style="color: #000; font-weight: bold; font-size: 24px; margin: 0;">Help & Support</p>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-around; border-bottom: 1px solid lightgray; position: relative; top: 15px;">
+    <div 
+      (click)="activeTab = 'faq'" 
+      [ngStyle]="{ 
+        'border-bottom': activeTab === 'faq' ? '3px solid #008C64' : 'none', 
+        'color': activeTab === 'faq' ? '#008C64' : 'gray' 
+      }"
+      style="font-weight: bold; font-size: 16px; padding-bottom: 10px; cursor: pointer;">
+      FAQ
+    </div>
+    <div 
+      (click)="activeTab = 'contact'" 
+      [ngStyle]="{ 
+        'border-bottom': activeTab === 'contact' ? '3px solid #008C64' : 'none', 
+        'color': activeTab === 'contact' ? '#008C64' : 'gray' 
+      }"
+      style="font-weight: bold; font-size: 16px; padding-bottom: 10px; cursor: pointer;">
+      Contact Us
+    </div>
+  </div>
+
+
+  <div *ngIf="activeTab === 'faq'" class="faq-section" style="position: relative; top: 20px;">
+    <div class="search-container" style="display: flex; gap: 10px;">
+      <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+        <ion-icon name="search-outline"></ion-icon>
+      </p>
+      <ion-input 
+        placeholder="Search..." 
+        [(ngModel)]="searchTerm" 
+        (ionInput)="filterFaq()">
+      </ion-input>
+    </div>
+
+    <div *ngFor="let faq of filteredFaqs; let i = index" 
+         style="background-color:#FBFBFB; border-radius: 15px; padding: 15px; margin: 10px 0; cursor: pointer;" 
+         (click)="selectedFaqIndex === i ? selectedFaqIndex = -1 : selectedFaqIndex = i">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <p style="margin: 0; font-weight: bold;">{{ faq.question }}</p>
+        <ion-icon [name]="selectedFaqIndex === i ? 'chevron-up-outline' : 'chevron-down-outline'" style="font-size: 20px;"></ion-icon>
+      </div>
+      <div *ngIf="selectedFaqIndex === i" style="margin-top: 10px; font-size: 14px; color: #555;">
+        {{ faq.answer }}
+      </div>
+    </div>
+  </div>
+
+
+  <div *ngIf="activeTab === 'contact'" class="contact-section" style="position: relative; top: 20px;">
+    <div *ngFor="let contact of contactItems" 
+         (click)="handleContactClick(contact.label)"
+         style="background-color:#FBFBFB; border-radius: 15px; padding: 15px; margin: 10px 0; display: flex; align-items: center; gap: 15px; cursor: pointer;">
+      <ion-icon [name]="contact.icon" style="font-size: 20px; color: #333;"></ion-icon>
+      <span style="font-weight: 500; color: #333;">{{ contact.label }}</span>
+    </div>
+  </div>
+
+</ion-content>

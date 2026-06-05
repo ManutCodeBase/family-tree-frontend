@@ -1,0 +1,21 @@
+<ion-content class="ion-padding">
+
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/view-indi-family-member')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Send Invitation</p>
+      </div>
+    </div>
+  </div>
+
+  <p style="color:grey; font-weight: bold; font-size:18px">Write a Letter to Marium Ramodike</p>
+  <div class="input-text">
+    <ion-textarea placeholder="Enter text here..."></ion-textarea>
+  </div>
+ 
+  <div class="action-btn-container" style="position: relative; top:20px;">
+    <ion-button expand="block" class="custom-btn" (click)="shareInvitation()">Done</ion-button>
+  </div>
+
+</ion-content>

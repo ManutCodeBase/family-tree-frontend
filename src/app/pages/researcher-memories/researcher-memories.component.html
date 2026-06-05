@@ -1,0 +1,55 @@
+<ion-content>
+
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px; position: relative; bottom:65px;" >
+        <img (click)="navigate('/view-all-family-memories')" src="../../../../assets/backward-svg-icon.svg" style="position: relative; top:25px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:24px; position: relative; top:10px;">Memories</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container" style="position: relative; bottom:15px; height: auto">
+
+    <div style="display: flex; justify-content: center; align-items: center;">
+      <div class="invite-card">
+        <img src="../../../assets/banner-background-cover-img.svg">
+      </div>
+    </div>
+    <div style="display: flex; justify-content: center; align-items: center; position: relative; bottom:50px;">
+      <p style="color:#000; font-weight: bold; font-size: 22px;">Ramodike's Family Memories</p>
+    </div>
+
+    <div class="memories" style="position:relative; bottom:20px;">
+      <ion-grid>
+
+        <ion-row>
+          <ion-col>
+            <div class="imge-memory-container" (click)="navigate('/researcher-view-memory')">
+              <img src="../../../../assets/StoryCard3.jpg">
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="imge-memory-container">
+              <img src="../../../../assets/StoryCard (1).jpg">
+            </div>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>
+            <div class="imge-memory-container">
+              <img src="../../../../assets/StoryCard01.jpg">
+            </div>
+          </ion-col>
+          <ion-col>
+            <div class="imge-memory-container">
+              <img src="../../../../assets/StoryCard.jpg">
+            </div>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </div>
+</ion-content>

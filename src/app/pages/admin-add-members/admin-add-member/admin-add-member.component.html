@@ -1,0 +1,400 @@
+<ion-content class="ion-padding">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px;">
+      <div class="back-button">
+        <img 
+          src="../../../../assets/new_back_button.svg" 
+          style="position: relative; top:17px;" 
+          (click)="currentStep === 'personal' ? exit() : previousStep()">
+      </div>      
+      <div>
+        <h1 class="title" style="color:#2C2C2C; font-weight: bold;">Add Family Member</h1>
+        <span style="color:#2C2C2C; font-size: 10px; font-weight:200; position: relative; bottom:15px;">
+          {{ currentStep | titlecase }} Information
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container">
+    
+    <!-- Personal Information -->
+    <div class="inputs-container" *ngIf="currentStep === 'personal'">
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-input placeholder="Surname"></ion-input></div>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-input  placeholder="Full Name"></ion-input></div>
+      </div>
+
+      <div class="input-card" style="margin-top:15px;">
+        <ion-select label="Relationship" label-placement="floating" style="position: relation; bottom:10px;">
+          <ion-select-option value="spouse">Spouse</ion-select-option>
+          <ion-select-option value="child">Child</ion-select-option>
+        </ion-select>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card" style="display: flex; justify-content:space-between;">
+
+          <p style="color:grey; font-size:14px; position: relative; bottom:1px;">
+            {{ selectedDate || 'Birth Date' }}
+          </p>
+          <p (click)="openDatePicker()"><img src="../../../../assets/new_green_cal_cal_memdium.svg"
+             style="width:17px; height:17px;">
+          </p>
+
+        </div>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-input placeholder="ID Number"></ion-input></div>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-input placeholder="Place of Birth"></ion-input></div>
+      </div>
+
+      <div class="more-user-detailss" style="margin-top:15px;">
+        <ion-grid>
+          <ion-row>
+            <ion-col>
+              <div class="input-card">
+                <ion-select aria-label="Gender" placeholder="Gender">
+                  <ion-select-option value="male">Male</ion-select-option>
+                  <ion-select-option value="female">Female</ion-select-option>
+                </ion-select>
+              </div>
+            </ion-col>
+            <ion-col>
+              <div class="input-card">
+                <ion-select aria-label="Race" placeholder="Race">
+                  <ion-select-option value="black">Black African</ion-select-option>
+                  <ion-select-option value="white">White</ion-select-option>
+                  <ion-select-option value="coloured">Coloured</ion-select-option>
+                  <ion-select-option value="indian">Indian/Asian</ion-select-option>
+                </ion-select>
+              </div>
+            </ion-col>
+            <ion-col>
+              <div class="input-card">
+                <ion-select aria-label="Disability" placeholder="Disability">
+                  <ion-select-option value="no">No</ion-select-option>
+                  <ion-select-option value="yes">Yes</ion-select-option>
+                </ion-select>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-input placeholder="Contact Number"></ion-input></div>
+      </div>
+
+    </div>
+
+    <!-- Education -->
+<div class="inputs-container" *ngIf="currentStep === 'education'">
+  <div *ngFor="let education of educationList; let i = index" class="education-entry">
+    <div class="user-input" style="margin-top:15px;">
+      <div class="input-card">
+        <ion-input placeholder="Qualification" [(ngModel)]="education.qualification"></ion-input>
+      </div>
+    </div>
+    <div class="user-input" style="margin-top:15px;">
+      <div class="input-card">
+        <ion-input placeholder="Institutions Attended" [(ngModel)]="education.institutions"></ion-input>
+      </div>
+    </div>
+    <div class="user-input" style="margin-top:15px;">
+      <div class="input-card">
+        <ion-input placeholder="Field of Study" [(ngModel)]="education.fieldOfStudy"></ion-input>
+      </div>
+    </div>
+    <div class="user-input" style="margin-top:15px;">
+      <div class="input-card">
+        <ion-input placeholder="Year of Completion" [(ngModel)]="education.achievements"></ion-input>
+      </div>
+    </div>
+    <div class="add-certificate-container">
+      <div class="certificate-container">
+        <input type="file" hidden (change)="onFileSelected($event)" #fileInput />
+        <label (click)="fileInput.click()" style="cursor: pointer;">
+          <img src="../../../../assets/upload-certificate.svg">
+          <p style="color:grey; font-weight: 500; font-size:18px">
+            {{ selectedFileName || 'Upload Certificate' }}
+          </p>
+        </label>
+      </div>
+    </div>    
+
+    <div class="action-btn-container" style="display:flex; gap:15px; margin-top:15px; align-items: end; justify-content: end;">
+      <div class="add-icon" style="margin-top:3px;" (click)="addEducation()">
+        <img src="../../../../assets/add_section_icon.svg">
+      </div>
+      <div class="minus-icon" *ngIf="educationList.length > 1" (click)="removeEducation(i)">
+        <img src="../../../../assets/minus_education_icon.svg" alt="">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="inputs-container" *ngIf="currentStep === 'placeOfEmployment'">
+  <div class="user-input" style="margin-top:15px;">
+    <div class="input-card">
+      <ion-select 
+        label="Are you employed" 
+        label-placement="floating" 
+        style="position:relative;bottom:10px;"
+        [(ngModel)]="isEmployed">
+        <ion-select-option value="yes">Employed</ion-select-option>
+        <ion-select-option value="no">Unemployed</ion-select-option>
+        <ion-select-option value="student">Student</ion-select-option>
+      </ion-select>
+    </div>
+  </div>
+
+  <!-- Show this section only if 'Yes' is selected -->
+  <div class="other-fields-container" *ngIf="isEmployed === 'yes'" style="margin-top:15px;">
+    <div class="input-card" style="margin-top:15px;">
+      <ion-input placeholder="Job Title"></ion-input>
+    </div>
+    <div class="input-card" style="margin-top:15px;">
+      <ion-input placeholder="Company Name"></ion-input>
+    </div>
+    <div class="input-card" style="margin-top:15px;">
+      <ion-input placeholder="Industry/Field"></ion-input>
+    </div>
+    <div class="input-card" style="margin-top:15px;">
+      <ion-select 
+        label="Employment Type" 
+        label-placement="floating" 
+        (ionChange)="onEmploymentTypeChange($event)"
+        style="position:relative;bottom:10px;">
+        <ion-select-option value="full-time">Full-Time</ion-select-option>
+        <ion-select-option value="temporary">Fixed-Contract</ion-select-option>
+      </ion-select>
+    </div>
+
+    <div class="display-flex-inputs-container" 
+         style="display:flex; gap:15px; justify-content: space-between; margin-top:15px;">
+
+      <!-- Start Date Input -->
+      <div class="input-card" style="display:flex;justify-content: space-between;">
+        <p style="color:grey; font-size:14px; position: relative; bottom:5px;">
+          {{ startDate || 'Start Date' }}
+        </p>
+        <p (click)="openEmployemntDatePicker('start')">
+          <img src="../../../../assets/new_green_cal_cal_memdium.svg" 
+               style="width:17px; height:17px; position:relative;bottom:5px;">
+        </p>
+      </div>
+
+      <!-- End Date Input (Hidden for Full-Time) -->
+      <div class="input-card" style="display:flex;justify-content: space-between;" *ngIf="employmentType !== 'full-time'">
+        <p style="color:grey; font-size:14px; position: relative; bottom:5px;">
+          {{ endDate || 'End Date' }}
+        </p>
+        <p (click)="openEmployemntDatePicker('end')">
+          <img src="../../../../assets/new_green_cal_cal_memdium.svg" 
+               style="width:17px; height:17px; position:relative; bottom:5px;">
+        </p>
+      </div>
+
+      <!-- "Current" Label (Only for Full-Time) -->
+      <div *ngIf="employmentType === 'full-time'" style="color:#008C64; font-weight:bold; font-size:14px; position: relative; top:10px;">
+        <span>Current</span> <br>
+        <span style="color:#008C64; font-weight:bold; font-size:25px;">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Show this section only if 'student' is selected -->
+  <div *ngIf="isEmployed === 'student'" style="margin-top: 15px;">
+    <div class="input-card" style="margin-top:15px;">
+      <ion-input placeholder="Institutions Attended"></ion-input>
+    </div>
+    <div class="input-card" style="margin-top:15px;">
+      <ion-input placeholder="Field of Study"></ion-input>
+    </div>
+    <div class="input-card" style="margin-top:15px;">
+      <ion-input placeholder="Expected year of Completion"></ion-input>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Family Background -->
+  <div class="inputs-container" *ngIf="currentStep === 'familyBackground'">
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-textarea  placeholder="Birthplace (City/Province/Country)"></ion-textarea></div>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-input placeholder="Cultural/Tribal Affliation"></ion-input></div>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-input placeholder="Language"></ion-input></div>
+      </div>
+
+    </div>
+
+    <!-- Biography -->
+    <div class="inputs-container" *ngIf="currentStep === 'biography'">
+      <div class="user-input">
+        <div class="input-card" style="height:150px; width:100%;">
+          <ion-textarea placeholder="Write a Short Biography...."></ion-textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Family Members -->
+    <div class="inputs-container" *ngIf="currentStep === 'familyMembers'">
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-textarea placeholder="Father's Name"></ion-textarea></div>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-textarea placeholder="Birth Date"></ion-textarea></div>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-textarea placeholder="Death Date(if applicable)"></ion-textarea></div>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-textarea placeholder="Mother's Name"></ion-textarea></div>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-textarea placeholder="Birth Date"></ion-textarea></div>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-textarea placeholder="Death Date(if applicable)"></ion-textarea></div>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-textarea placeholder="Siblings Name"></ion-textarea></div>
+      </div>
+
+      <div class="user-input" style="margin-top:15px;">
+        <div class="input-card"><ion-textarea placeholder="Birth Date"></ion-textarea></div>
+      </div>
+
+      <div class="grid-table-container">
+        <ion-grid>
+          <ion-row>
+            <ion-col>
+              <div class="input-card">
+                <ion-select aria-label="Gender" placeholder="Gender">
+                  <ion-select-option value="male">Male</ion-select-option>
+                  <ion-select-option value="female">Female</ion-select-option>
+                </ion-select>
+              </div>
+            </ion-col>
+            <ion-col>
+              <div class="input-card">
+                <ion-select aria-label="Disability" placeholder="Disability">
+                  <ion-select-option value="no">No</ion-select-option>
+                  <ion-select-option value="yes">Yes</ion-select-option>
+                </ion-select>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+    </div>
+
+    <!-- Addresses -->
+    <div class="inputs-container" *ngIf="currentStep === 'addresses'">
+
+      <div class="user-input">
+        <div class="input-card"><ion-input placeholder="Street Address"></ion-input></div>
+      </div>
+
+      <div class="user-input"  style="margin-top:15px;">
+        <div class="input-card"><ion-input placeholder="Street Address Line 2"></ion-input></div>
+      </div>
+
+      <div class="grid-table-container" style="margin-top:15px;">
+        <ion-grid>
+          <ion-row>
+            <ion-col>
+              <div class="input-card">
+                <ion-input placeholder="City"></ion-input>
+              </div>
+            </ion-col>
+            <ion-col>
+              <div class="input-card">
+                <ion-input placeholder="Province"></ion-input>
+              </div>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <div class="input-card">
+                <ion-input placeholder="Postal Code"></ion-input>
+              </div>
+            </ion-col>
+            <ion-col>
+              <div class="input-card">
+                <ion-input placeholder="Country"></ion-input>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+      <div class="user-input"  style="margin-top:15px;">
+        <div class="input-card" style="height:150px; width:100%;">
+          <ion-input placeholder="Special Moments...">
+        </ion-input>
+      </div>
+      </div>
+
+    </div>
+
+    <!-- Additional Information -->
+    <div class="inputs-container" *ngIf="currentStep === 'additionalInfo'">
+
+      <div class="user-input">
+
+        <div class="input-card" style="margin-top:15px;">
+          <ion-textarea placeholder="Personal Interests">
+          </ion-textarea>
+        </div>
+
+        <div class="input-card" style="margin-top:15px;">
+          <ion-textarea placeholder="Skills & Talent">
+          </ion-textarea>
+        </div>
+
+        <div class="input-card" style="margin-top:15px;">
+          <ion-textarea placeholder="Potential Interest">
+          </ion-textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="action-btn-container" style="margin-top:15px; display:flex; text-align:center; justify-content: center;">
+      <ion-button expand="block" 
+      class="custom-btn" 
+      (click)="nextStep()">{{ currentStep === 'additionalInfo' ? 'Submit' : 'Next' }}
+    </ion-button>
+    </div>
+
+  </div>
+
+</ion-content>

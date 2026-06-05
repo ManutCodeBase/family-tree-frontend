@@ -1,0 +1,74 @@
+.add-doc{
+    border: 1px solid rgb(238, 238, 238);
+    height:150px;
+    width: 100%;
+    padding:5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+    background-color: white;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Tabs container styling */
+.tabs-container {
+  display: flex;
+  border-bottom: 2px solid #e0e0e0;
+  font-family: Arial, sans-serif;
+}
+
+/* Tab styling */
+.tab {
+  padding: 10px 20px;
+  color: #a3a3a3;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+/* Active tab */
+.tab.active {
+  color: #008C64;
+  border-bottom: 2px solid  #008C64;
+}
+
+/* Badge styling */
+.badge {
+  background-color:  #008C64;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+  margin-left: 5px;
+}
+
+.notification-card{
+border: 1px solid rgb(238, 238, 238);
+height:85px;
+width: 100%;
+padding:5px;
+box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+background-color: white;
+border-radius: 20px;
+}
+
+.search-container {
+  border: 1px solid rgb(238, 238, 238);
+  height: 50px;
+  width: 80%;
+  padding: 5px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: white;
+  border-radius: 20px;
+  position: relative;
+  margin-top:15px;
+  margin-bottom: 20px;
+}
+
+.search-and-filter{
+  width:100%;
+}

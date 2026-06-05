@@ -1,0 +1,45 @@
+<ion-content class="ion-padding">
+
+  <div class="header" style="margin-bottom: 10px;">
+    <div class="back-button" style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+      <img (click)="navigate('/help-support')" src="../../../../assets/new_back_button.svg"
+           style="width: 40px; height: 40px; cursor: pointer;">
+      <p style="color: #000; font-weight: bold; font-size: 24px; margin: 0;">Customer chat</p>
+    </div>
+  </div>
+  <div style="text-align: center; color: black; font-size: 14px; margin-top: 10px;">Today</div>
+
+  
+  <div class="chat-container">
+    <div *ngFor="let msg of messages" class="chat-message" [ngClass]="msg.from">
+      <div 
+        class="bubble-wrapper" 
+        style="display: flex; align-items: flex-start; gap: 10px;"
+        [ngStyle]="{'flex-direction': msg.from === 'bot' ? 'row' : 'row-reverse'}">      
+  
+        
+        <img *ngIf="msg.from === 'bot'" 
+             src="assets/icon/bot.svg" 
+             alt="Bot Icon"
+             style="width: 20px; height: 20px;align-self: center;">
+  
+        <div class="bubble">
+          <p style="margin: 0; font-size: 16px;" [innerHTML]="msg.text"></p>
+          <span class="time">{{ msg.time }}</span>
+        </div>
+  
+      </div>
+    </div>
+  </div>
+  </ion-content>
+  
+
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-item lines="none">
+      <ion-input [(ngModel)]="newMessage" placeholder="Ask anything" clearInput></ion-input>
+      <ion-icon name="send-outline" slot="end" style="font-size: 24px; color:#8F8F8F;; cursor: pointer;" (click)="sendMessage()"></ion-icon>
+    </ion-item>
+  </ion-toolbar>
+</ion-footer>

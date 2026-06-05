@@ -1,0 +1,171 @@
+.custom-btn{
+    --background: #008C64;
+    --border-radius: 30px;
+    height:60px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+
+/* Tabs container styling */
+.tabs-container {
+    display: flex;
+    border-bottom: 2px solid #e0e0e0;
+    font-family: Arial, sans-serif;
+}
+  
+  /* Tab styling */
+.tab {
+    padding: 10px 20px;
+    color: #a3a3a3;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+  
+
+.tab.active {
+    color: #008C64;
+    border-bottom: 2px solid  #008C64;
+}
+.request-text {
+  margin-top: -5px;
+}
+.document-text, .invitation-text {
+  margin-top: -5px; 
+}
+
+
+
+.badge {
+    background-color:  #008C64;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 6px;
+    margin-left: 5px;
+}
+
+.notification-card{
+  border: 1px solid rgb(238, 238, 238);
+  height:85px;
+  width: 100%;
+  padding:5px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+  background-color: white;
+  border-radius: 20px;
+}
+.request-image {
+  width: 69px;
+  height: 63px;
+  border-radius: 14px;
+}
+
+.request-text {
+  color: #000;
+  font-weight: 300px;
+  font-size: 14px;
+}
+
+.request-time {
+  color: #000;
+  font-weight: bold;
+  font-size: 10px;
+}
+.custom-btn{
+  --background: #008C64;
+  --border-radius: 30px;
+  height:60px;
+  text-transform: none;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.custom-btn-4{
+  --background: #008C64;
+  --border-radius:8px;
+  height: 28px;;
+  text-transform: none;
+  font-weight: bold;
+  font-size: 12px;
+  width:82px;
+  height: 32px;
+  
+
+}
+
+
+.custom-btn-5{
+  color:#008C64;
+  --background: #fff;
+  text-transform: none;
+  font-weight: bold;
+  font-size: 12px;
+  --border-radius: 8px;
+  text-transform: none;
+  border: 2px solid #008C64;
+  --box-shadow: none !important;
+  width:82px;
+height: 32px;
+
+  border-radius: 8px !important;
+  overflow: hidden !important; 
+  clip-path: inset(0px) !important; 
+  
+}
+
+
+
+
+/* Tabs container styling */
+.tabs-container {
+  display: flex;
+  border-bottom: 2px solid #e0e0e0;
+  font-family: Arial, sans-serif;
+}
+
+.tab {
+  padding: 10px 20px;
+  color: #a3a3a3;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+
+.tab.active {
+  color: #008C64;
+  border-bottom: 2px solid #008C64;
+}
+
+.badge {
+  background-color: #008C64;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+
+.notification-card {
+  border: 1px solid rgb(238, 238, 238);
+  width: 336px; 
+  height: 96px; 
+  padding: 5px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: white;
+  border-radius: 20px;
+}
+
+
+
+
+
+
+  

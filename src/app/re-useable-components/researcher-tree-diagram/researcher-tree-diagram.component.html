@@ -1,0 +1,38 @@
+<div class="tree-container" style="margin-top: 25px; margin-bottom: 55px;">
+  <div class="center-circle" (click)="toggleNodes()">
+    <img src="../../../assets/center-image.png" style="height:80px; width: 80px;">
+  </div>
+  <div class="node" [class.show]="showNodes" style="top: 10px; left: 125px;" (click)="navigate('/research-projects')">
+    <img src="../../../assets/add_family-member-new-green-icon.svg" style="height:50px; width: 50px;">
+  </div>
+  
+  <div class="node" [class.show]="showNodes" style="top: 40px; left: 200px;">
+    <img src="../../../assets/center-image.png" style="height:50px; width: 50px;" (click)="toggleMoreContent()">
+    <div class="content-inside" *ngIf="showContent">
+      <img src="../../../assets/center-image.png" style="height:50px; width: 50px;" (click)="navigate('/view-whole-family-tree')">
+      <p class="title" style="color:#000; font-weight:bold; font-size:12px; line-height: 25px;">Twala Family</p>
+      <p style="color:grey; font-weight:200; font-size:10px; line-height: 25px;">
+          <img src="../../../assets/group-family-member-icon.svg">
+          08 Feb 1948
+      </p>
+  </div>
+  </div>
+  <div class="node" [class.show]="showNodes" style="top: 120px; left: 250px;">
+    <img src="../../../assets/center-image.png" style="height:50px; width: 50px;">
+  </div>
+  <div class="node" [class.show]="showNodes" style="top: 200px; left: 220px;">
+    <img src="../../../assets/center-image.png" style="height:50px; width: 50px;">
+  </div>
+  <div class="node" [class.show]="showNodes" style="top: 250px; left: 140px;">
+    <img src="../../../assets/center-image.png" style="height:50px; width: 50px;">
+  </div>
+  <div class="node" [class.show]="showNodes" style="top: 220px; left: 50px;">
+    <img src="../../../assets/center-image.png" style="height:50px; width: 50px;">
+  </div>
+  <div class="node" [class.show]="showNodes" style="top: 120px; left: 10px;">
+    <img src="../../../assets/center-image.png" style="height:50px; width: 50px;">
+  </div>
+  <div class="node" [class.show]="showNodes" style="top: 40px; left: 50px;">
+    <img src="../../../assets/center-image.png" style="height:50px; width: 50px;">
+  </div>
+</div>

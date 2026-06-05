@@ -1,0 +1,52 @@
+.custom-btn{
+    --background: #008C64;
+    --border-radius: 30px;
+    --box-shadow:none;
+    height:60px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.custom-btn-2{
+    --background: #fff;
+    --border-radius: 30px;
+    --box-shadow:none;
+    color:#008C64;
+    height:60px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 20px;
+    border-radius: 27px;
+    border: #008C64 solid 2px;
+  }
+  
+
+.img-container{
+    border: 1px solid rgb(238, 238, 238);
+    height:auto;
+    width: auto;
+    padding:5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+    background-color: white;
+}
+
+.card-doc{
+    border: 1px solid rgb(238, 238, 238);
+    height: auto;
+    width: auto;
+    padding: 5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+    background-color: white;
+    transition: border 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.card-doc:hover {
+    border: 1px solid #008C64;
+}
+  
+.card-doc.selected {
+    border: 2px solid #008C64;
+    box-shadow: 0px 4px 8px rgba(0, 128, 0, 0.5);
+}

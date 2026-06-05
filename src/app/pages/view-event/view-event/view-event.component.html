@@ -1,0 +1,104 @@
+<ion-content>
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px; position: relative; bottom:65px;left: 15px;">
+        <img (click)="navigate('/events')" src="../../../../assets/new_back_button.svg" style="position: relative; top:25px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:24px; position: relative; top:10px;">Events</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container" style="position: relative; bottom:15px; height: auto">
+    <div style="display: flex; justify-content: center; align-items: center;">
+      <div class="invite-card">
+        <p style="color:#000; font-size: 16px; font-weight: bold;">🌳🌞 Ngobeni Family Picnic <br>  Invitation 🌞🌳 </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/too_small_location_icon.svg">Botanical Garden, Pretoria
+        </p>
+        <p style="color:grey;font-size: 14px;"> 
+          <img src="../../../../assets/too_small_green_cake.svg">18 August 2025
+        </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/too_small_green_clock_icon.svg"> 12h00 pm
+        </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/too_small_attendees_icon.svg"> Attendees
+        </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/too_small_responses_icon.svg"> 15 responses
+        </p>
+
+        <div class="action-btns-container" style="display: flex; gap: 10px;">
+          <ng-container *ngIf="contributor">
+            <ion-button class="other-custom-btn" style="--background: #008C64; color:#fff;" (click)="acceptEvent()">Accept</ion-button>
+            <ion-button class="other-custom-btn maybe-btn" (click)="maybeEvent()">Maybe</ion-button>
+            <ion-button class="other-custom-btn decline-btn" (click)="declineEvent()">Decline</ion-button>   
+          </ng-container>
+          <ng-container *ngIf="!contributor">
+            <ion-button class="other-custom-btn" style="--background: #008C64; color:#fff;" (click)="editEvent()">Edit</ion-button>
+            <ion-button class="other-custom-btn maybe-btn" (click)="postponeEvent()">Postpone</ion-button>
+            <ion-button class="other-custom-btn decline-btn" (click)="cancelEvent()">Cancel</ion-button>   
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter" style="padding-left: 25px;">
+      <p class="name">Details</p>
+      <p class="section-title">Dear Ngobeni Family,</p>
+
+      <p class="bio-text">
+        We’re excited to invite you to a joyful Ngobeni Family Picnic! Let’s gather 
+        together to share laughter, love, and delicious food under the open skies.
+      </p>
+
+      <p class="name">What to bring:</p>
+      <p class="bio-text">
+        To make this a truly memorable day, we ask that each family member contributes 
+        a minimum of R250 towards drinks. Additionally, you’re welcome to pledge to bring 
+        items such as blankets, plates, cups, or anything else that will make our picnic perfect.
+      </p>
+
+      <p class="name">RSVP:</p>
+      <p class="bio-text">
+        Please confirm your attendance, contributions, and any pledges.
+        Let’s come together and celebrate the bonds that make us family. We can’t wait to see 
+        you all there! Warm regards,
+      </p>
+
+      <hr>
+
+      <p class="name">Organizers</p>
+      <p class="bio-text">
+        Violet Ngobeni, Rose Ngobeni
+      </p>
+    </div>
+
+    <div class="action-btn-container" style="position: relative; top:10px; display: flex; gap:15px; margin-bottom:100px;">
+      <ng-container *ngIf="contributor">
+        <ion-grid>
+          <ion-row>
+            <ion-col style="text-align: start;">
+              <ion-button expand="block" class="custom-btn" (click)="navigate('/add-card')">Contribution</ion-button>
+            </ion-col>
+            <ion-col style="text-align:end">
+              <ion-button expand="block" class="custom-btn-2" (click)="navigate('/pledge')">Pledge</ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ng-container>
+      <ng-container *ngIf="!contributor">
+        <ion-grid>
+          <ion-row>
+            <ion-col style="text-align: start;">
+              <ion-button expand="block" class="custom-btn">Add Memory</ion-button>
+            </ion-col>
+            <ion-col style="text-align:end">
+              <ion-button expand="block" class="custom-btn-2" (click)="invite()">Share</ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ng-container>
+    </div>
+  </div>
+</ion-content>

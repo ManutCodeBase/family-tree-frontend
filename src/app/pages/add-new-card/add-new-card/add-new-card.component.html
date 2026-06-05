@@ -1,0 +1,56 @@
+<ion-content class="ion-padding">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/add-card')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:19px; position: relative; top:10px;">Add new card</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container" style="margin-top: 40px;">
+    <p style="color: #777; font-size: 16px; font-weight: bold;  text-align: justify;
+    text-justify: inter-word;">
+      We do not share your card details with any third parties. 
+      Your card details are encrypted and stored securely on our 
+      servers. We only use your card details to process your payments.
+    </p>
+
+    <div class="card" style="display:flex; justify-content: center; align-items: center; text-align: center;">
+     <div>
+      <img src="../../../../assets/card.jpg">
+     </div>
+    </div>
+
+    <div class="card-input" style="position: relative; top:15px;">
+      <ion-item>
+        <ion-input label="Name on card" labelPlacement="stacked" placeholder="Mavis Ngobeni"></ion-input>
+      </ion-item>    
+    </div>
+
+    <div class="card-input" style="position: relative; top:25px;">
+      <ion-item>
+        <ion-input label="Card number" labelPlacement="stacked" placeholder="1234 4567 7890 1234"></ion-input>
+      </ion-item>    
+    </div>
+
+    <div class="space-between-card-input" style="display:flex; justify-content: space-between; position: relative; top:35px;">
+      <div>
+        <ion-item>
+          <ion-input label="Card date" labelPlacement="stacked" placeholder="08/26"></ion-input>
+        </ion-item>    
+      </div>
+      <div>
+        <ion-item>
+          <ion-input label="CVV" labelPlacement="stacked" placeholder=""></ion-input>
+        </ion-item> 
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="action-btn-container" style="position: relative; top:70px; margin-bottom: 30px;">
+    <ion-button expand="block" class="custom-btn" (click)="addCard()">Confirm</ion-button>
+  </div>
+
+</ion-content>

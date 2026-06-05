@@ -1,0 +1,88 @@
+<ion-content class="ion-padding">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/researcher-home')" src="../../../../assets/new_back_button.svg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Event and Memories</p>
+      </div>
+      <div style="position: relative; top:10px;">
+        <ion-buttons slot="end" style="position: relative; bottom:20px;" (click)="navigate('/researcher-Notifications')">
+          <p style="font-size: 30px;"><ion-icon name="notifications-outline"></ion-icon></p>
+        </ion-buttons>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="search-and-filter" style="display: flex; justify-content: space-evenly; position: relative; top: 5px;">
+      <div class="search-container" style="display: flex; gap: 10px;">
+        <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+          <ion-icon name="search-outline"></ion-icon>
+        </p>
+        <ion-input placeholder="Search..." 
+        [(ngModel)]="searchTerm"
+         (ionInput)="filterEvents()">
+        </ion-input>
+      </div>
+      <div class="filter-container">
+        <img src="../../assets/filter.png">
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid" style="position: relative; top:45px;">
+    <ion-grid>
+      <ion-row>
+        <ion-col style="justify-content: start; text-align: start;" (click)="navigate('/researcher-events-page')">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;">
+            <img src="../../../../assets/small_green_events.svg">
+            <p style="color:#008C64; line-height: 1px;">02</p>
+            <p style="color:#008C64; font-size:10px; font-weight:bold; line-height: 1px;">Events</p>
+          </div>
+        </ion-col>
+        <ion-col style="justify-content: center; text-align: center;" (click)="navigate('/view-all-family-memories')">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;">
+            <img src="../../../../assets/small_green_memories.svg">
+            <p style="color:#008C64; line-height: 1px;">08</p>
+            <p style="color:#008C64; font-size:10px; font-weight:bold; line-height: 1px;">Memories</p>
+          </div>
+        </ion-col>
+        <ion-col style="justify-content: end; text-align: end;" (click)="navigate('/timeline')">
+          <div class="grid-container" style="text-align: center; justify-content: center; align-items: center;">
+            <img src="../../../../assets/small_green_timeline.svg">
+            <p style="color:#008C64; line-height: 1px;">03</p>
+            <p style="color:#008C64; font-size:10px; font-weight:bold; line-height: 1px;">Timeline</p>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div class="upcoming-events-container" style="position: relative; top:70px; margin-bottom: 15px; margin-bottom:160px">
+    <div style="display: flex; justify-content: space-between;">
+      <p style="color:#000; font-weight: bold; font-size:16px;">Upcoming Events</p>
+      <p style="color:#008C64; font-weight: 100; font-size:17px;">See All</p>
+    </div>
+
+   <div *ngFor="let event of filteredEvents" class="upcoming-card" style="display: flex; gap:15px; margin-bottom: 20px;">
+    <div class="img-container" style="position: relative; top:35px;">
+      <img [src]="event.image">
+    </div>
+    <div class="details-container" style="position: relative; bottom:12px;" (click)="navigate(event.link)">
+      <p class="title" style="color:#000; font-size: 16px; font-weight: bold;">{{ event.title }}</p>
+      <p style="color:grey; font-size: 14px; line-height: 10px;">
+        <img src="../../../../assets/too_small_location_icon.svg"> {{ event.location }}
+      </p>
+      <p style="color:grey; font-size: 14px; line-height: 10px;">
+        <img src="../../../../assets/too_small_green_calendar.svg"> {{ event.date }}
+      </p>
+      <p style="color:grey; font-size: 14px; line-height: 10px;">
+        <img src="../../../../assets/too_small_green_clock_icon.svg"> {{ event.time }}
+      </p>
+    </div>
+
+   </div>
+
+  </div>
+
+</ion-content>

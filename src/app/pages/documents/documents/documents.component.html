@@ -1,0 +1,58 @@
+<ion-content class="ion-padding">
+  <div class="header" style="position:relative; top:20px;">
+    <div class="align-horizontal" style="display: flex; align-items: space-between; justify-content: space-between;">
+      <div style="display: flex; align-items: space-between; justify-content: space-between;">
+        <div style="display: flex; gap:20px;">
+          <img src="../../../../assets/backward-icon-svg.svg" style="width:40px; height:40px;" (click)="navigate('/researcher-home')">
+          <p style="color:#000; font-size: 20px; font-weight: bold; position: relative; bottom: 10px;"> 
+            Documents
+          </p>
+        </div>
+      </div>
+      <ion-buttons slot="end" style="position: relative; bottom:20px;" (click)="navigate('/researcher-Notifications')">
+        <p style="font-size: 30px;"><ion-icon name="notifications-outline"></ion-icon></p>
+      </ion-buttons>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="search-and-filter" style="display: flex; justify-content: space-evenly;">
+      <div class="search-container" style="display: flex; gap: 10px;">
+        <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+          <ion-icon name="search-outline"></ion-icon>
+        </p>
+        <ion-input placeholder="Search..." (click)="activateSearch()"></ion-input>
+      </div>
+      <div class="filter-container">
+        <img src="../../assets/filter.png" (click)="navigate('/researcher-filter')">
+      </div>
+    </div>
+  </div>
+
+  <div class="users-container" style="margin-top: 15px;">
+
+    <div class="family-card"  style="display: flex; justify-content: space-between;">
+      <div style="display: flex; gap:15px;">
+        <div style="position: relative; top:3px;">
+          <img src="../../../../assets/ramodike-family.svg">
+        </div>
+        <div style="position:relative; bottom:5px;">
+          <p style="color:#000; font-size: 13px; font-weight: bold; line-height: 1px;">Amahle Dlamini</p>
+          <p style="color:grey; font-size:10px; line-height:1px;"> 
+            <img src="../../../../assets/cake_smallest001.jpg">
+            10 March 1995</p>
+          <p style="color:grey; font-size:10px; line-height: 1px;">
+            <img src="../../../../assets/location_smallest001.jpg">
+            Durban, Kwazulu-Natal
+          </p>
+        </div>
+      </div>
+      <div class="action-btn-container">
+        <ion-button class="custom-btn" style="width:90px; height:40px; position:relative; top:7px;" 
+        (click)="navigate('/view-documents')">Review</ion-button>
+      </div>
+    </div>
+
+  </div>
+ 
+</ion-content>

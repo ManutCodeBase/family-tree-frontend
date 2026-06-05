@@ -1,0 +1,48 @@
+<ion-tabs (ionTabsDidChange)="onTabChange($event.tab)">
+      <ion-tab-bar slot="bottom">
+        <ion-tab-button tab="menu" (click)="openMenuModal()" *ngIf="role === 'Researcher' || role=== 'Family-Member' || role ==='Admin'">
+          <img src="assets/icon/menu-icon.svg" alt="Menu" class="custom-icon" />
+          <ion-label>Menu</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="events" *ngIf="role === 'Family-Member'">
+          <img src="assets/icon/new-events-icon.svg" alt="Events" class="custom-icon" />
+          <ion-label>Events</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="admin-events" *ngIf="role === 'Admin'">
+          <img src="assets/icon/new-events-icon.svg" alt="Events" class="custom-icon" />
+          <ion-label>Events</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="researcher-events-memories" *ngIf="role === 'Researcher'">
+          <img src="assets/icon/new-events-icon.svg" alt="Events" class="custom-icon" />
+          <ion-label>Events</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="home" *ngIf="role === 'Family-Member'">
+          <img src="assets/icon/new-home-icon.svg" alt="Home" class="custom-icon"/>
+          <ion-label>Home</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="researcher-home" *ngIf="role === 'Researcher'">
+          <img src="assets/icon/new-home-icon.svg" alt="Home" class="custom-icon" />
+          <ion-label>Home</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="admin-home" *ngIf="role === 'Admin'">
+          <img src="assets/icon/new-home-icon.svg" alt="Home" class="custom-icon" />
+          <ion-label>Home</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="memories" *ngIf="role === 'Family-Member'">
+          <img src="assets/icon/memories-icon1.svg" alt="Memories" class="custom-icon" />
+          <ion-label>Memories</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="admin-memories" *ngIf="role === 'Admin'">
+          <img src="assets/icon/memories-icon1.svg" alt="Memories" class="custom-icon" />
+          <ion-label>Memories</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="research-projects"  *ngIf="role === 'Researcher'">
+          <img src="assets/icon/new-projects-icon.svg" alt="Projects" class="custom-icon" />
+          <ion-label>Projects</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="settings" *ngIf="role === 'Researcher' || role=== 'Family-Member' || role ==='Admin'">
+          <img src="assets/icon/new-settings-icon.svg" alt="Settings" class="custom-icon" />
+          <ion-label>Settings</ion-label>
+        </ion-tab-button>
+      </ion-tab-bar>
+</ion-tabs>  

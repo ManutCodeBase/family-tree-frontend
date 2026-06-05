@@ -1,0 +1,75 @@
+<ion-content>
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px; position: relative; bottom:65px; left:15px;" >
+        <img (click)="navigate('/admin-notifications')" src="../../../../assets/new_back_button.svg" style="position: relative; top:25px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:24px; position: relative; top:10px;">View Request</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container" style="position: relative; bottom:15px; height: auto">
+
+    <div style="display: flex; justify-content: center; align-items: center;">
+      
+      <div class="invite-card">
+        <div class="profile-img-container" style="display:flex; justify-content:center;">
+          <div (click)="presentActionSheet()">
+            <img src="../../../../assets/dr-lee-imge-profile.jpg" style="position: relative;bottom: 40px;">
+          </div>
+
+        </div>
+        <p style="color:#000; font-size: 17px; font-weight: bold;">Research Request from  Dr Sarah Lee</p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/location.svg">Eastern Cape, South Africa</p>
+        <p style="color:grey;font-size: 14px;"> 
+          <img src="../../../../assets/too_small_green_calendar.svg">18 August 2025</p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/phone_icon.svg"> +27 123 456 444
+        </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/fi_646094.svg"> DrLee.co.za
+        </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/location.svg"> University of Cape Town
+        </p>
+        <p style="color:grey; font-size: 14px;">
+          <img src="../../../../assets/diploma.svg"> BA in History
+        </p>
+      </div>
+    </div>
+    <div class="letter" style="padding-left:25px;">
+      <p style="color:#000; font-size: 20; font-weight: bold;">About Request</p>
+      <p class="bio-text"> 
+        Hello, I’m Dr. Sarah Lee, a professional genealogy researcher based in Eastern 
+        Cape, South Africa. I specialize in tracing family lineages and preserving ancestral 
+        histories, holding a BSc in Genealogy and a PhD from the University of Cape Town. 
+        I am also certified in PLCGS and NGS and have received an honorary doctorate for my 
+        contributions to the field. I am currently seeking permission to research the lineage 
+        of the Ramodike family as part of an in-depth genealogical study. This research aims 
+        to uncover and document the family’s rich heritage, ensuring its preservation for 
+        future generations. If you are a member of the Ramodike family and are open to sharing 
+        your history or participating in this study, I would be honored to collaborate with you. 
+        Please feel free to contact me at DrLeegmail.com or respond to this message. 
+        Your contribution is invaluable, and I look forward to connecting with you.
+      </p>
+    
+    </div>
+  
+  </div>
+
+  <div class="action-btn-container" style="position: relative; top:10px; display: flex; gap:15px; margin-bottom:100px;">
+    <ion-grid>
+      <ion-row>
+        <ion-col style="text-align:start">
+          <ion-button expand="block" class="custom-btn" (click)="acceptInvite()">Accept</ion-button>
+        </ion-col>
+        <ion-col style="text-align:end;">
+          <ion-button expand="block" class="custom-btn-2" (click)="declineInvite()">Decline</ion-button>
+          
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+</ion-content>

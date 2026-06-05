@@ -1,0 +1,118 @@
+<ion-content class="ion-padding">
+  <div class="header">
+    <div class="align-horizontal" style="display: flex; gap:10px; justify-content: space-between;">
+      <div class="back-button" style="display: flex; gap:15px;">
+        <img (click)="navigate('/researcher-events-memories')" src="../../../../assets/foto_Perfil.jpg" style="position: relative; top:17px; width: 40px; height:40px">
+        <p style="color:#000; font-weight: bold; font-size:18px; position: relative; top:10px;">Events</p>
+      </div>
+      <div style="position: relative; top:10px;" (click)="navigate('/researcher-profile')">
+        <img src="../.././../../assets/avatar-image-small.jpg">
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container">
+
+    <div class="search-and-filter" style="display: flex; justify-content: space-evenly; position:relative; top: 35px;">
+      <div class="search-container" style="display: flex; gap: 10px;">
+        <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+          <ion-icon name="search-outline"></ion-icon>
+        </p>
+        <ion-input placeholder="Search..." (click)="activateSearch()"></ion-input>
+      </div>
+      <div class="filter-container">
+        <img src="../../assets/filter.png" (click)="navigate('/researcher-filter')">
+      </div>
+    </div>    
+  </div>
+
+  <div class="family-member-list" style="position: relative; top:90px;">
+    <div class="family-card"  style="display: flex; justify-content: space-between;">
+      <div style="display: flex; gap:15px;">
+        <div style="position: relative; top:3px;">
+          <img src="../../../../assets/ramodike-family.svg">
+        </div>
+        <div style="position:relative; bottom:5px;">
+          <p style="color:#000; font-size: 13px; font-weight: bold; line-height: 1px;">Ramodike Family</p>
+          <p style="color:grey; font-size:10px; line-height:1px;"> 
+            <img src="../../../../assets/cake_smallest001.jpg">
+            5 Family Members</p>
+          <p style="color:grey; font-size:10px; line-height: 1px;">
+            <img src="../../../../assets/location_smallest001.jpg">
+            Durban, Kwazulu-Natal
+          </p>
+        </div>
+      </div>
+      <div class="action-btn-container">
+        <ion-button class="custom-btn-2" style="width:90px; height:40px;" 
+        (click)="navigate('/researcher-view-events')">View Event</ion-button>
+      </div>
+    </div>
+
+    <div class="family-card"  style="display: flex; justify-content: space-between; position:relative; top:15px;">
+      <div style="display: flex; gap:15px;">
+        <div style="position: relative; top:3px;">
+          <img src="../../../../assets/twala-family.svg">
+        </div>
+        <div style="position:relative; bottom:5px;">
+          <p style="color:#000; font-size: 13px; font-weight: bold; line-height: 1px;">Twala Family</p>
+          <p style="color:grey; font-size:10px; line-height:1px;"> 
+            <img src="../../../../assets/cake_smallest001.jpg">
+            8 Family Members</p>
+          <p style="color:grey; font-size:10px; line-height: 1px;">
+            <img src="../../../../assets/location_smallest001.jpg">
+            Polokwane, Limpopo
+          </p>
+        </div>
+      </div>
+      <div class="action-btn-container">
+        <ion-button class="custom-btn-2" style="width:90px; height:40px;">View Event</ion-button>
+      </div>
+    </div>
+
+    <div class="family-card"  style="display: flex; justify-content: space-between; position:relative; top:25px;">
+      <div style="display: flex; gap:15px;">
+        <div style="position: relative; top:3px;">
+          <img src="../../../../assets/foster-family.svg">
+        </div>
+        <div style="position:relative; bottom:5px;">
+          <p style="color:#000; font-size: 13px; font-weight: bold; line-height: 1px;">Foster Family</p>
+          <p style="color:grey; font-size:10px; line-height:1px;"> 
+            <img src="../../../../assets/cake_smallest001.jpg">
+            9 Family Members</p>
+          <p style="color:grey; font-size:10px; line-height: 1px;">
+            <img src="../../../../assets/location_smallest001.jpg">
+            Durban, Kwazulu-Natal
+          </p>
+        </div>
+      </div>
+      <div class="action-btn-container">
+        <ion-button class="custom-btn-2" style="width:90px; height:40px;">View Event</ion-button>
+      </div>
+    </div>
+
+    <div class="family-card"  style="display: flex; justify-content: space-between; position:relative; top:35px;">
+      <div style="display: flex; gap:15px;">
+        <div style="position: relative; top:3px;">
+          <img src="../../../../assets/ramaphosa-family.svg">
+        </div>
+        <div style="position:relative; bottom:5px;">
+          <p style="color:#000; font-size: 13px; font-weight: bold; line-height: 1px;">Ramophosa Family</p>
+          <p style="color:grey; font-size:10px; line-height:1px;"> 
+            <img src="../../../../assets/cake_smallest001.jpg">
+            13 Family Members</p>
+          <p style="color:grey; font-size:10px; line-height: 1px;">
+            <img src="../../../../assets/location_smallest001.jpg">
+            Bloemfontein, Free State
+          </p>
+        </div>
+      </div>
+      <div class="action-btn-container">
+        <ion-button class="custom-btn-2" style="width:90px; height:40px;">View Event</ion-button>
+      </div>
+    </div>
+    
+  </div>
+
+
+</ion-content>

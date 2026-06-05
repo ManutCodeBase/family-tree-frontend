@@ -1,0 +1,153 @@
+<ion-content class="ion-padding" style="margin-top:20px;">
+  <div class="header" style="position:relative; top:20px;">
+    <div class="align-horizontal" style="display: flex; align-items: space-between; justify-content: space-between;">
+      <div style="display: flex; align-items: space-between; justify-content: space-between;">
+        <div style="display: flex; gap:20px;">
+          <img src="../../../../assets/new_back_button.svg" style="width:40px; height:40px;" 
+          (click)="navigate('/home')">
+          <p style="color:#000; font-size: 20px; font-weight: bold; position: relative; bottom: 10px;"> 
+            Documents
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="center-container">
+    <div class="img-container" style="display:flex; justify-content: center; align-items: center; margin-top: 30px;">
+     <div style="text-align:center; align-items: center;justify-content: center;">
+      <img src="../../../../assets/ramodike-large-img.png">
+      <p style="color:#000; font-weight: bold; font-size:20px;">Marium Ramodike</p>
+      <p style="color:grey; font-size: 12px;"> 
+        <img src="../../../../assets/too_small_green_cake.svg">
+         18 August 1780
+      </p>
+      <p style="color:grey; font-size: 12px;"> 
+        <img src="../../../../assets/too_small_location_icon.svg">
+        Pretoria, Gauteng
+      </p>
+     </div>
+    </div>
+  </div>
+
+  <div class="main-container" style="margin-top: 10px;">
+    <div class="tabs-container">
+      <div 
+        class="tab" 
+        [class.active]="activeTab === 'public'" 
+        (click)="selectTab('public')">
+        Public <span class="badge">2</span>
+      </div>
+      <div 
+        class="tab" 
+        [class.active]="activeTab === 'private'" 
+        (click)="selectTab('private')">
+        Private <span class="badge">2</span>
+      </div>
+    </div>
+    
+    <div class="tab-content">
+      <div *ngIf="activeTab === 'public'">
+
+        <div class="private-rec-container" style="display:flex; gap:15px; justify-content: space-between;">
+          <p *ngIf="!showSearch" style="color:grey; font-size: 16px;"> 
+            <ion-icon name="people-circle-outline"></ion-icon>
+            Public Records
+          </p>
+
+          <div *ngIf="showSearch" class="search-and-filter" style="display: flex; justify-content: space-evenly; position:relative; top:10px;">
+            <div class="search-container" style="display: flex; gap: 10px;">
+              <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+                <ion-icon name="search-outline"></ion-icon>
+              </p>
+              <ion-input placeholder="Search..." 
+              [(ngModel)]="searchTerm">
+              </ion-input>
+            </div>
+          </div>
+
+          <p style="font-size:22px; margin-bottom:10px;" (click)="toggleSearch()">
+            <ion-icon name="search-outline"></ion-icon>
+          </p>
+        </div>
+
+        <div class="grid-container">
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12">
+                <div class="add-doc" (click)="navigate('/fam-member-add-doc')">
+                  <p style="color:  #008C64; font-size: 45px; font-weight:bold;">+</p>
+                </div>
+              </ion-col>
+            </ion-row>
+        
+            <ion-row *ngFor="let doc of filteredDocuments; let i = index" style="margin-top: 15px;">
+              <ion-col size="6" *ngIf="i % 2 === 0">
+                <div class="add-doc" (click)="navigate(doc.route)">
+                  <img src="../../../../assets/document-img.png">
+                </div>
+                <p style="color:grey; font-size: 12px; font-weight:200; text-align: start;">{{ doc.name }}</p>
+              </ion-col>
+              <ion-col size="6" *ngIf="i + 1 < filteredDocuments.length">
+                <div class="add-doc" (click)="navigate(filteredDocuments[i + 1].route)">
+                  <img src="../../../../assets/document-img.png">
+                </div>
+                <p style="color:grey; font-size: 12px; font-weight:200; text-align: start;">{{ filteredDocuments[i + 1].name }}</p>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+        
+      </div>
+      
+      <div *ngIf="activeTab === 'private'">
+
+        <div class="private-rec-container" style="display:flex; gap:15px; justify-content: space-between;">
+          <p *ngIf="!showSearch" style="color:grey; font-size: 16px;"> 
+            <ion-icon name="people-circle-outline"></ion-icon>
+            Private Records</p>
+          <div *ngIf="showSearch" class="search-and-filter" style="display: flex; justify-content: space-evenly; position:relative; top:10px;">
+            <div class="search-container" style="display: flex; gap: 10px;">
+              <p style="color:grey; font-size: 25px; position: relative; bottom:19px">
+                <ion-icon name="search-outline"></ion-icon>
+              </p>
+              <ion-input placeholder="Search..." ></ion-input>
+            </div>
+          </div>
+
+          <p style="font-size:22px; margin-bottom:10px;" (click)="toggleSearch()">
+            <ion-icon name="search-outline"></ion-icon>
+          </p>
+        </div>
+        <div class="grid-container">
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12">
+                <div class="add-doc" (click)="navigate('/fam-member-add-doc')">
+                  <p style="color:  #008C64; font-size: 45px; font-weight:bold;">+</p>
+                </div>
+              </ion-col>
+            </ion-row>
+        
+            <ion-row *ngFor="let doc of filteredDocuments; let i = index" style="margin-top: 15px;">
+              <ion-col size="6" *ngIf="i % 2 === 0">
+                <div class="add-doc" (click)="navigate(doc.route)">
+                  <img src="../../../../assets/document-img.png">
+                </div>
+                <p style="color:grey; font-size: 12px; font-weight:200; text-align: start;">{{ doc.name }}</p>
+              </ion-col>
+              <ion-col size="6" *ngIf="i + 1 < filteredDocuments.length">
+                <div class="add-doc" (click)="navigate(filteredDocuments[i + 1].route)">
+                  <img src="../../../../assets/document-img.png">
+                </div>
+                <p style="color:grey; font-size: 12px; font-weight:200; text-align: start;">{{ filteredDocuments[i + 1].name }}</p>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

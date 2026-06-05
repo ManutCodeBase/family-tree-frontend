@@ -1,0 +1,32 @@
+// For information on how to create your own theme, please see:
+// http://ionicframework.com/docs/theming/
+:root {
+    --ion-color-primary: #008C64;
+    --ion-color-primary-rgb: 0, 140, 100;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #007a57;
+    --ion-color-primary-tint: #009f73;
+  }
+  
+  /* Checkbox color */
+  ion-checkbox {
+    --checkbox-background-checked: #008C64;
+    --checkbox-border-color-checked: #008C64;
+    --checkbox-border-color: #008C64;
+  }
+  
+  /* Toggle color */
+  ion-toggle {
+    --handle-background-checked: #008C64;
+    --handle-background: #ccc;
+    --track-background: #ccc;
+    --track-background-checked: #008C64;
+  }
+  
+  /* Textarea focus color */
+  ion-textarea {
+    --highlight-color-focused: #008C64;
+    --border-color: #008C64;
+  }
+  

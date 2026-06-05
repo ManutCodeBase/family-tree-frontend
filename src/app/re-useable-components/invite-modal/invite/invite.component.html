@@ -1,0 +1,35 @@
+<ion-content class="ion-padding">
+ 
+  <div class="center">
+    <div class="tick-image-container">
+      <img src="../../../../assets/invite-viea-qr-code-icon.svg">
+    </div>
+    <p style="color:#008C64; font-size: 25px; font-weight: bold;">Invite Via:</p>
+  </div>
+
+  <div class="action-btn-container">
+   <ion-list>
+    <div>
+      <ion-item (click)="toggleQRCode()">
+        <ion-icon slot="start" src="../../../../assets/qr-code-symbol-icon.svg"></ion-icon>
+        <ion-label>QR Code</ion-label>
+      </ion-item>
+      <div *ngIf="qrVisible" class="qr-container" 
+           style="display: flex; text-align: center; align-items: center; justify-content: center;">
+        <div>
+          <img src="../../../../assets/big_qr_code.svg" style="width:150px;height:150px;">
+        </div>
+      </div>
+    </div>
+    <div>
+      <ion-item (click)="shareContent()">
+        <ion-icon slot="start" src="../../../../assets/invite_family_link_icon.svg"></ion-icon>
+        <ion-label>Family Invite Link</ion-label>
+      </ion-item>
+      <div>
+      </div>
+    </div>
+   </ion-list>
+  </div>
+
+</ion-content>

@@ -1,0 +1,102 @@
+.custom-btn{
+    --background: #008C64;
+    --border-radius: 30px;
+    --box-shadow:none;
+    height:60px;
+    text-transform: none;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.input-card{
+    border-radius: 25px;
+    border: 1px solid grey;
+    height: 60px;
+    width: 100%;
+    padding: 10px;
+}
+
+.filter-container {
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+  
+    h3 {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+  
+    .range-slider {
+      position: relative;
+      width: 100%;
+      margin-top: 20px;
+  
+      input[type='range'] {
+        -webkit-appearance: none;
+        appearance: none;
+        position: absolute;
+        width: 100%;
+        pointer-events: none;
+        background: transparent;
+  
+        &::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          appearance: none;
+          width: 20px;
+          height: 20px;
+          background: #008C64;
+          border-radius: 50%;
+          cursor: pointer;
+          pointer-events: all;
+        }
+  
+        &::-moz-range-thumb {
+          width: 20px;
+          height: 20px;
+          background:#008C64;
+          border-radius: 50%;
+          border: 1px solid #fff;
+          cursor: pointer;
+        }
+      }
+  
+      .slider-track {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 5px;
+        background: #ccc;
+        width: 100%;
+        z-index: 1;
+  
+        &:before {
+          content: '';
+          position: absolute;
+          height: 5px;
+          background: #008C64;
+          border: 1px solid #fff;
+          z-index: 2;
+        }
+      }
+  
+      .range {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+        font-size: 14px;
+        color: #888;
+  
+        span {
+          font-weight: bold;
+          color: #4a4a4a;
+        }
+      }
+    }
+  }
+
+ion-range {
+  --bar-background-active:#008C64;
+  --knob-background: #ffffff; 
+}
+  

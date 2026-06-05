@@ -1,0 +1,102 @@
+// new styles here
+.full-tree-container {
+    width: 100vw; /* Full viewport width */
+    height: 100vw; /* Full viewport height */
+    overflow: auto; /* Enable scrolling in both directions */
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: #fff;
+  }
+  
+  .image-col {
+    padding: 0 !important; /* Remove default padding from ion-col */
+    display: flex;
+    justify-content: center; /* Center the images horizontally */
+    align-items: center; /* Center the images vertically */
+  }
+  
+  .child-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  img {
+    margin: 0; /* Remove default margin around images */
+  }
+
+  // new styles
+.family-tree {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+  }
+  
+  .person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .person img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+  }
+  
+  .info {
+    margin-top: 10px;
+  }
+  
+  .info h3 {
+    font-size: 16px;
+    margin: 5px 0;
+  }
+  
+  .info p {
+    font-size: 14px;
+    color: gray;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .icon {
+    width: 15px;
+    height: 15px;
+  }
+  
+  .connector {
+    background: #008C64;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  .icon-container {
+    display: flex;
+    gap: 10px; 
+  }
+  
+  
+  .animated-icons img {
+    opacity: 0;
+    transform: scale(0.5);
+    animation: fadeInScale 0.5s ease-out forwards;
+  }
